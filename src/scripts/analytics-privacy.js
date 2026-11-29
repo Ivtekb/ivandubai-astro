@@ -1,16 +1,35 @@
 export const ANALYTICS_ORIGIN = 'https://www.ivandubai.xyz';
 export const TRACKED_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
 
-const UTM_SOURCES = new Set(['facebook', 'linkedin', 'x']);
+const UTM_SOURCES = new Set([
+    'facebook', 'facebook.com', 'linkedin', 'linkedin.com', 'x', 'x.com', 'twitter', 'twitter.com', 'instagram', 'instagram.com',
+    'telegram', 'telegram.me', 't.me', 'medium', 'medium.com', 'substack', 'substack.com',
+    'google', 'google.com', 'google.ae', 'google.co.uk', 'google.co.in', 'google.com.au', 'google.de', 'google.fr',
+    'google.ca', 'google.ru', 'google.co.jp', 'bing', 'bing.com', 'yandex', 'yandex.com', 'yandex.ru', 'yandex.ae', 'ya.ru',
+    'chatgpt.com', 'chat.openai.com', 'gemini.google.com', 'perplexity.ai', 'claude.ai'
+]);
 const UTM_MEDIUMS = new Set(['social']);
 const PII_PATTERN = /(?:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\+?\d[\d\s().-]{6,}\d)|\b(?:email|phone|telephone|mobile|whatsapp|contact|name|first|last)\b)/i;
 const SENSITIVE_PATH_PATTERN = /(?:[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|(?:\+?\d[\d\s().-]{6,}\d))/i;
+const SAFE_EXTERNAL_REFERRER_HOSTS = new Set([
+    'google.com', 'www.google.com', 'google.ae', 'www.google.ae', 'google.co.uk', 'www.google.co.uk',
+    'google.co.in', 'www.google.co.in', 'google.com.au', 'www.google.com.au', 'google.de', 'www.google.de',
+    'google.fr', 'www.google.fr', 'google.ca', 'www.google.ca', 'google.ru', 'www.google.ru',
+    'google.co.jp', 'www.google.co.jp', 'bing.com', 'www.bing.com', 'cn.bing.com',
+    'yandex.com', 'www.yandex.com', 'yandex.ru', 'www.yandex.ru', 'yandex.ae', 'www.yandex.ae', 'ya.ru', 'www.ya.ru',
+    'chatgpt.com', 'www.chatgpt.com', 'chat.openai.com', 'gemini.google.com', 'perplexity.ai', 'www.perplexity.ai',
+    'claude.ai', 'www.claude.ai', 'facebook.com', 'www.facebook.com', 'm.facebook.com', 'l.facebook.com',
+    'instagram.com', 'www.instagram.com', 'l.instagram.com', 'linkedin.com', 'www.linkedin.com', 'lnkd.in',
+    'x.com', 'www.x.com', 'twitter.com', 'www.twitter.com', 't.co', 't.me', 'telegram.me', 'www.telegram.me', 'medium.com', 'www.medium.com',
+    'substack.com', 'www.substack.com', 'youtube.com', 'www.youtube.com', 'youtu.be', 'reddit.com', 'www.reddit.com'
+]);
 
 export function isSafeUtmValue(key, value) {
     if (!TRACKED_UTM_KEYS.includes(key) || typeof value !== 'string') return false;
-    const maxLength = key === 'utm_campaign' || key === 'utm_content' ? 64 : 24;
+    const maxLength = key === 'utm_campaign' || key === 'utm_content' ? 64 : key === 'utm_source' ? 48 : 24;
     if (value.length === 0 || value.length > maxLength || PII_PATTERN.test(value)) return false;
-    if (!/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/i.test(value)) return false;
+    const format = key === 'utm_source' ? /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/i : /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/i;
+    if (!format.test(value)) return false;
     if (key === 'utm_source') return UTM_SOURCES.has(value.toLowerCase());
     if (key === 'utm_medium') return UTM_MEDIUMS.has(value.toLowerCase());
     return true;
@@ -26,21 +45,31 @@ export function sanitizeUtm(searchParams) {
 }
 
 export function sanitizePageUrl(input, siteOrigin = ANALYTICS_ORIGIN) {
-    const url = new URL(input, siteOrigin);
-    if (url.origin !== siteOrigin || !/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || SENSITIVE_PATH_PATTERN.test(url.pathname)) {
-        return new URL('/', siteOrigin).toString();
+    try {
+        const url = new URL(input, siteOrigin);
+        if (url.origin !== siteOrigin || !/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || SENSITIVE_PATH_PATTERN.test(url.pathname)) {
+            return null;
+        }
+        const clean = new URL(url.pathname, siteOrigin);
+        clean.search = sanitizeUtm(url.searchParams).toString();
+        return clean.toString();
+    } catch {
+        return null;
     }
-    const clean = new URL(url.pathname, siteOrigin);
-    clean.search = sanitizeUtm(url.searchParams).toString();
-    return clean.toString();
 }
 
 export function sanitizeReferrer(input, siteOrigin = ANALYTICS_ORIGIN) {
     if (!input) return '';
     try {
         const url = new URL(input);
-        if (url.origin !== siteOrigin || !/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || SENSITIVE_PATH_PATTERN.test(url.pathname)) return '';
-        return new URL(url.pathname, siteOrigin).toString();
+        if (url.origin === siteOrigin) {
+            if (!/^\/[a-zA-Z0-9/_-]*$/.test(url.pathname) || SENSITIVE_PATH_PATTERN.test(url.pathname)) return '';
+            const clean = new URL(url.pathname, siteOrigin);
+            clean.search = sanitizeUtm(url.searchParams).toString();
+            return clean.toString();
+        }
+        if (url.protocol !== 'https:' || url.username || url.password || url.port || !SAFE_EXTERNAL_REFERRER_HOSTS.has(url.hostname.toLowerCase())) return '';
+        return `https://${url.hostname.toLowerCase()}/`;
     } catch {
         return '';
     }
@@ -56,6 +85,7 @@ export function emitMetricoolPageView(windowRef, documentRef, tracker, hash, pag
     if (!windowRef?.history?.replaceState || typeof tracker !== 'function') return false;
     const siteOrigin = windowRef.location.origin;
     const safeUrl = sanitizePageUrl(pageUrl, siteOrigin);
+    if (!safeUrl) return false;
     const safeReferrer = sanitizeReferrer(referrer, siteOrigin);
     const originalUrl = windowRef.location.href;
     const originalDescriptor = Object.getOwnPropertyDescriptor(documentRef, 'referrer');

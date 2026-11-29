@@ -21,9 +21,15 @@ const state = window.__ivandubaiAnalytics || (window.__ivandubaiAnalytics = {
     ymLoaded: false,
     metricoolLoading: false,
     metricoolLoaded: false,
+    metricoolFailed: false,
     metricoolPendingViews: [],
     initialPageLoadEcho: true,
-    initialPath: window.location.pathname
+    initialPath: window.location.pathname,
+    currentPageUrl: sanitizePageUrl(window.location.href, window.location.origin),
+    currentPageReferrer: sanitizeReferrer(document.referrer, window.location.origin),
+    engagementStartedAt: Date.now(),
+    engagementTimers: [],
+    scrollGoals: new Set()
 });
 
 function getConsent() {
@@ -48,11 +54,12 @@ function saveConsent(choice) {
     }
 }
 
-function safePageContext() {
+function safePageContext(referrerInput = state.currentPageReferrer ?? document.referrer) {
     const siteOrigin = window.location.origin;
     const pageUrl = sanitizePageUrl(window.location.href, siteOrigin);
+    if (!pageUrl) return null;
     const current = new URL(pageUrl);
-    const referrer = sanitizeReferrer(document.referrer, siteOrigin);
+    const referrer = sanitizeReferrer(referrerInput, siteOrigin);
     const utm = Object.fromEntries(sanitizeUtm(current.searchParams).entries());
     return {
         pageUrl,
@@ -88,13 +95,16 @@ function loadGoogleTag() {
     document.head.appendChild(script);
     const context = safePageContext();
     gtag('js', new Date());
-    gtag('config', GA_ID, {
+    const config = {
         send_page_view: false,
         allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        page_location: context.pageUrl,
-        page_referrer: context.referrer
-    });
+        allow_ad_personalization_signals: false
+    };
+    if (context) {
+        config.page_location = context.pageUrl;
+        config.page_referrer = context.referrer;
+    }
+    gtag('config', GA_ID, config);
 }
 
 function loadYandex() {
@@ -116,7 +126,7 @@ function loadYandex() {
 }
 
 function loadMetricool() {
-    if (state.metricoolLoaded || state.metricoolLoading || !state.active || !IS_PUBLIC_HOST) return;
+    if (state.metricoolLoaded || state.metricoolFailed || state.metricoolLoading || !state.active || !IS_PUBLIC_HOST) return;
     state.metricoolLoading = true;
     const script = document.createElement('script');
     script.async = true;
@@ -130,12 +140,18 @@ function loadMetricool() {
             emitMetricoolPageView(window, document, window.beTracker?.t, METRICOOL_HASH, context.pageUrl, context.referrer);
         }
     };
+    script.onerror = () => {
+        state.metricoolLoading = false;
+        state.metricoolFailed = true;
+        state.metricoolPendingViews.length = 0;
+    };
     document.head.appendChild(script);
 }
 
 function trackMetricoolPage() {
     if (!state.active) return;
     const context = safePageContext();
+    if (!context || state.metricoolFailed) return;
     if (typeof window.beTracker?.t === 'function') {
         emitMetricoolPageView(window, document, window.beTracker.t, METRICOOL_HASH, context.pageUrl, context.referrer);
         return;
@@ -144,9 +160,30 @@ function trackMetricoolPage() {
     loadMetricool();
 }
 
-function sendPageView() {
+function sendLegacyYandexGoal(name, parameters = {}) {
+    if (typeof window.ym === 'function') window.ym(YM_ID, 'reachGoal', name, parameters);
+}
+
+function startEngagementTracking(context) {
+    for (const timer of state.engagementTimers) clearTimeout(timer);
+    state.engagementTimers = [];
+    state.engagementStartedAt = Date.now();
+    state.scrollGoals = new Set();
+    if (!context || !state.active) return;
+    for (const seconds of [10, 30, 60, 120, 300]) {
+        const timer = setTimeout(() => {
+            if (!state.active || state.currentPageUrl !== context.pageUrl) return;
+            sendLegacyYandexGoal(`time_on_page_${seconds}s_${context.language}`, { time_seconds: seconds });
+        }, seconds * 1000);
+        timer?.unref?.();
+        state.engagementTimers.push(timer);
+    }
+}
+
+function sendPageView(referrerInput = state.currentPageReferrer ?? document.referrer) {
     if (!state.active) return;
-    const context = safePageContext();
+    const context = safePageContext(referrerInput);
+    if (!context) return false;
     if (typeof window.gtag === 'function') {
         window.gtag('event', 'page_view', {
             page_location: context.pageUrl,
@@ -160,11 +197,15 @@ function sendPageView() {
         window.ym(YM_ID, 'hit', context.pageUrl, { referer: context.referrer });
     }
     trackMetricoolPage();
+    state.currentPageUrl = context.pageUrl;
+    startEngagementTracking(context);
+    return true;
 }
 
-function sendSafeEvent(name, details = {}) {
+function sendSafeEvent(name, details = {}, legacyGoal = null) {
     if (!state.active) return;
     const context = safePageContext();
+    if (!context) return;
     const event = {
         language: context.language,
         page_path: context.pagePath,
@@ -173,6 +214,7 @@ function sendSafeEvent(name, details = {}) {
     };
     if (typeof window.gtag === 'function') window.gtag('event', name, event);
     if (typeof window.ym === 'function') window.ym(YM_ID, 'reachGoal', name, event);
+    if (legacyGoal && legacyGoal !== name) sendLegacyYandexGoal(legacyGoal, { language: context.language });
 }
 
 function startAnalytics() {
@@ -182,7 +224,7 @@ function startAnalytics() {
     loadGoogleTag();
     loadYandex();
     loadMetricool();
-    sendPageView();
+    sendPageView(state.currentPageReferrer ?? document.referrer);
     trackSuccessfulContactRedirect();
 }
 
@@ -227,12 +269,18 @@ function trackSuccessfulContactRedirect() {
 }
 
 function handlePageLoad() {
+    const nextPageUrl = sanitizePageUrl(window.location.href, window.location.origin);
     if (state.initialPageLoadEcho && window.location.pathname === state.initialPath) {
         state.initialPageLoadEcho = false;
+        if (state.currentChoice === null) showConsent();
         return;
     }
     state.initialPageLoadEcho = false;
-    sendPageView();
+    state.currentPageReferrer = state.currentPageUrl || sanitizeReferrer(document.referrer, window.location.origin);
+    state.currentPageUrl = nextPageUrl;
+    if (state.currentChoice === null) showConsent();
+    if (!state.active) return;
+    sendPageView(state.currentPageReferrer);
     trackSuccessfulContactRedirect();
 }
 
@@ -249,6 +297,10 @@ function init() {
         const target = event.target instanceof Element ? event.target : null;
         const choice = target?.closest('[data-consent-choice]')?.getAttribute('data-consent-choice');
         if (choice === 'granted') {
+            if (state.active) {
+                document.getElementById(CONSENT_ID)?.classList.add('hidden');
+                return;
+            }
             saveConsent('granted');
             document.getElementById(CONSENT_ID)?.classList.add('hidden');
             startAnalytics();
@@ -271,10 +323,31 @@ function init() {
             : url.hostname === 't.me' || url.hostname.endsWith('telegram.me') ? 'telegram'
             : null;
         if (channel) {
-            sendSafeEvent('contact_channel_click', { channel });
+            const language = /^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'ru';
+            const legacyGoal = ['email', 'telegram', 'whatsapp'].includes(channel) ? `${channel}_contact_${language}` : null;
+            sendSafeEvent('contact_channel_click', { channel }, legacyGoal);
             return;
         }
         const path = url.pathname.replace(/\/+$/, '') || '/';
+        const currentLanguage = /^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'ru';
+        if (url.origin !== window.location.origin && ['http:', 'https:'].includes(url.protocol)) {
+            sendSafeEvent('external_link_click', { link_category: 'external' }, `external_link_${currentLanguage}`);
+            return;
+        }
+        if (url.origin === window.location.origin) {
+            const destinationLanguage = /^\/en(?:\/|$)/.test(path) ? 'en' : 'ru';
+            if (currentLanguage !== destinationLanguage) {
+                sendSafeEvent('language_switch', { from_language: currentLanguage, to_language: destinationLanguage });
+                return;
+            }
+            const segments = path.split('/').filter(Boolean);
+            const category = segments[currentLanguage === 'en' ? 1 : 0];
+            if (category === 'projects' || category === 'cases') {
+                const type = category === 'projects' ? 'project' : 'case';
+                sendSafeEvent('content_link_click', { content_type: type }, `${type}_view_${currentLanguage}`);
+                return;
+            }
+        }
         if (url.origin === window.location.origin && (
             ['/contact', '/en/contact', '/selection', '/en/selection'].includes(path)
             || (path === '/' || path === '/en') && ['#contact', '#projects'].includes(url.hash)
@@ -293,6 +366,25 @@ function init() {
             form_type: path.includes('/selection') ? 'selection' : 'contact'
         });
     }, true);
+    window.addEventListener('scroll', () => {
+        if (!state.active) return;
+        const available = document.documentElement.scrollHeight - window.innerHeight;
+        if (available <= 0) return;
+        const depth = Math.min(100, Math.floor((window.scrollY / available) * 4) * 25);
+        for (const percent of [25, 50, 75, 100]) {
+            if (depth < percent || state.scrollGoals.has(percent)) continue;
+            state.scrollGoals.add(percent);
+            const language = /^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'ru';
+            sendLegacyYandexGoal(`scroll_depth_${percent}_${language}`, { scroll_percent: percent });
+        }
+    }, { passive: true });
+    window.addEventListener('pagehide', () => {
+        if (!state.active) return;
+        const timeSpent = Math.round((Date.now() - state.engagementStartedAt) / 1000);
+        if (timeSpent <= 5) return;
+        const language = /^\/en(?:\/|$)/.test(window.location.pathname) ? 'en' : 'ru';
+        sendLegacyYandexGoal(`page_exit_${language}`, { time_spent: timeSpent });
+    });
 
     const consent = getConsent();
     state.currentChoice = consent?.choice || null;
