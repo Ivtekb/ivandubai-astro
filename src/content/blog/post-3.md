@@ -238,7 +238,7 @@ twitter:
 
 ## Это может быть интересно
 
-[Кейсы](/cases) | [Проекты](/projects) | [Блог](/blog)
+[Кейсы](/cases/) | [Проекты](/projects/) | [Блог](/blog/)
 
 Find your next resonance:  
 [Medium](https://medium.com/@ivtekb) | [Substack](https://substack.com/@ivanfromdubai) | [LinkedIn](https://www.linkedin.com/in/ivanfromdubai)  

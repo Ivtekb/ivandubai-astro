@@ -55,4 +55,4 @@ Now it's not just an apartment. It's an island of alignment.
 
 Your story begins with response. Take a short route and see alignments for Dubai property search.
 
-[Start Your Scenario →](/en/contact)
+[Start Your Scenario →](/en/contact/)

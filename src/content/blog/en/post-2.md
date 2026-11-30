@@ -117,7 +117,7 @@ Leave a note via the <a href="https://t.me/ivandubai_signal_bot" target="_blank"
 ---
 
 **You might also like:**  
-<a href="/en/cases">Cases</a> | <a href="/en/projects">Projects</a>
+<a href="/en/cases/">Cases</a> | <a href="/en/projects/">Projects</a>
 
 ---
 

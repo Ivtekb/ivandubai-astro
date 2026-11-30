@@ -74,6 +74,19 @@ function loadGoogleTag() {
     if (state.gaLoaded || !state.active || !IS_PUBLIC_HOST) return;
     const context = safePageContext();
     if (!context) return;
+
+    if (window.location.href !== context.pageUrl) {
+        window.history.replaceState(window.history.state, '', context.pageUrl);
+    }
+    try {
+        Object.defineProperty(document, 'referrer', {
+            configurable: true,
+            value: context.referrer
+        });
+    } catch {
+        // Keep the tag gated if the browser cannot expose the sanitized referrer.
+        return;
+    }
     state.gaLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
@@ -94,16 +107,24 @@ function loadGoogleTag() {
     const script = document.createElement('script');
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-    document.head.appendChild(script);
     gtag('js', new Date());
+    gtag('set', {
+        page_location: context.pageUrl,
+        page_referrer: context.referrer,
+        page_path: context.pagePath,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+    });
     const config = {
         send_page_view: false,
         allow_google_signals: false,
-        allow_ad_personalization_signals: false
+        allow_ad_personalization_signals: false,
+        page_path: context.pagePath
     };
     config.page_location = context.pageUrl;
     config.page_referrer = context.referrer;
     gtag('config', GA_ID, config);
+    document.head.appendChild(script);
 }
 
 function loadYandex() {
@@ -179,11 +200,15 @@ function startEngagementTracking(context) {
     }
 }
 
-function sendPageView(referrerInput = state.currentPageReferrer ?? document.referrer) {
+function sendPageView(referrerInput = state.currentPageReferrer ?? document.referrer, { sendGoogle = true } = {}) {
     if (!state.active) return;
     const context = safePageContext(referrerInput);
     if (!context) return false;
-    if (typeof window.gtag === 'function') {
+    if (sendGoogle && typeof window.gtag === 'function') {
+        window.gtag('set', {
+            page_location: context.pageUrl,
+            page_referrer: context.referrer
+        });
         window.gtag('event', 'page_view', {
             page_location: context.pageUrl,
             page_referrer: context.referrer,
@@ -220,11 +245,12 @@ function startAnalytics() {
     state.active = true;
     state.currentChoice = 'granted';
     if (!IS_PUBLIC_HOST) return;
+    const contactSuccess = new URLSearchParams(window.location.search).get('success') === 'true';
     loadGoogleTag();
     loadYandex();
     loadMetricool();
-    sendPageView(state.currentPageReferrer ?? document.referrer);
-    trackSuccessfulContactRedirect();
+    sendPageView(state.currentPageReferrer ?? document.referrer, { sendGoogle: false });
+    trackSuccessfulContactRedirect(contactSuccess);
 }
 
 function clearAnalyticsCookies() {
@@ -253,10 +279,10 @@ function refuseAnalytics({ revoke = false } = {}) {
     if (revoke) window.location.reload();
 }
 
-function trackSuccessfulContactRedirect() {
+function trackSuccessfulContactRedirect(success = new URLSearchParams(window.location.search).get('success') === 'true') {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
     if (!['/contact', '/en/contact'].includes(path)) return;
-    if (new URLSearchParams(window.location.search).get('success') !== 'true') return;
+    if (!success) return;
     const key = `ivandubai-contact-success:${path}`;
     try {
         if (sessionStorage.getItem(key)) return;
@@ -277,11 +303,12 @@ function handlePageLoad() {
     state.initialPageLoadEcho = false;
     state.currentPageReferrer = state.currentPageUrl || sanitizeReferrer(document.referrer, window.location.origin);
     state.currentPageUrl = nextPageUrl;
+    const contactSuccess = new URLSearchParams(window.location.search).get('success') === 'true';
     if (state.currentChoice === null) showConsent();
     if (!state.active) return;
     loadGoogleTag();
     sendPageView(state.currentPageReferrer);
-    trackSuccessfulContactRedirect();
+    trackSuccessfulContactRedirect(contactSuccess);
 }
 
 function showConsent() {

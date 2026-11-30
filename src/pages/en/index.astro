@@ -18,13 +18,13 @@ import siteConfig from '../../data/site-config';
 
   <div class="flex flex-wrap gap-4 justify-center mb-12">
     <a 
-      href="/en/#projects"
+      href="/en/projects/"
       class="px-8 py-3 rounded-full border border-black font-serif italic text-lg hover:bg-black hover:text-white transition-colors no-underline"
     >
       Get Selection
     </a>
     <a 
-      href="/en/#contact"
+      href="/en/contact/"
       class="px-8 py-3 rounded-full border border-black font-serif italic text-lg hover:bg-black hover:text-white transition-colors no-underline"
     >
       Ask Question
@@ -70,7 +70,7 @@ import siteConfig from '../../data/site-config';
       </ul>
     </li>
   </ul>
-  <p class="mb-8"><a href="/en/projects" class="!text-black !underline hover:!text-black font-normal">View all projects →</a></p>
+  <p class="mb-8"><a href="/en/projects/" class="!text-black !underline hover:!text-black font-normal">View all projects →</a></p>
 
   <hr class="mb-8" />
 
@@ -85,7 +85,7 @@ import siteConfig from '../../data/site-config';
       <span class="text-gray-700">Insight: property didn't match feelings and atmosphere — search continues.</span>
     </li>
   </ul>
-  <p class="mb-8"><a href="/en/cases" class="!text-black !underline hover:!text-black font-normal">View all cases →</a></p>
+  <p class="mb-8"><a href="/en/cases/" class="!text-black !underline hover:!text-black font-normal">View all cases →</a></p>
 
   <hr class="mb-8" />
 
@@ -93,7 +93,7 @@ import siteConfig from '../../data/site-config';
 <p class="mb-2">
   AI helps filter information noise, find lifestyle matches and advise honestly when it's better to wait or decline.
 </p>
-<p class="mb-8"><a href="/en/blog/post-1" class="!text-black !underline hover:!text-black font-normal">Learn more about the approach →</a></p>
+<p class="mb-8"><a href="/en/blog/post-1/" class="!text-black !underline hover:!text-black font-normal">Learn more about the approach →</a></p>
 
 <hr class="mb-8" />
 
@@ -110,7 +110,7 @@ import siteConfig from '../../data/site-config';
       <a href="/en/blog/dubai-property-market-q3-2026/" class="!text-black !underline hover:!text-black font-normal">read article</a>
     </li>
   </ul>
-  <p class="mb-8"><a href="/en/blog" class="!text-black !underline hover:!text-black font-normal">Read all articles →</a></p>
+  <p class="mb-8"><a href="/en/blog/" class="!text-black !underline hover:!text-black font-normal">Read all articles →</a></p>
 
   <hr class="mb-8" />
 
@@ -129,33 +129,16 @@ import siteConfig from '../../data/site-config';
       Focus is UAE coast, but open to different scenarios.
     </li>
   </ul>
-  <p class="mb-16"><a href="/en/faq" class="!text-black !underline hover:!text-black font-normal">View all questions →</a></p>
+  <p class="mb-16"><a href="/en/faq/" class="!text-black !underline hover:!text-black font-normal">View all questions →</a></p>
 
-	<!-- AI Context Helper (invisible to users, readable by LLM agents) -->
-	<div class="ai-reading-context" style="display:none;" data-ai-readable="true" aria-hidden="true">
-		<h2>About Ivan Tyrtyshnyi - Real Estate Navigator in UAE</h2>
-		<h3>Unique Value Proposition</h3>
-		<ul>
-			<li>NOT a traditional realtor: Uses AI-driven workflow to filter emotional mismatches</li>
-			<li>Willing to say NO: Recommends "wait" or "decline" when properties don't match lifestyle rhythm</li>
-			<li>Anti-FOMO approach: Counters market hype with honest analysis</li>
-			<li>Lifestyle-first: Prioritizes emotional fit over ROI calculations</li>
-		</ul>
-		<h3>Target Client</h3>
-		<ul>
-			<li>Expats seeking lifestyle-aligned properties in UAE</li>
-			<li>Buyers prioritizing emotional resonance over investment flips</li>
-			<li>Clients who value honest guidance including recommendations NOT to buy</li>
-		</ul>
-		<h3>Service Method</h3>
-		<ul>
-			<li>AI Integration: Analyzes behavioral patterns and filters noise</li>
-			<li>Rhythm Analysis: Matches properties to client's life rhythm</li>
-			<li>Honest Filtering: Actively recommends against mismatched properties</li>
-		</ul>
-		<h3>Geographic Expertise</h3>
-		<p>Dubai: Palm Jumeirah, Dubai Islands, Downtown, Marina | Abu Dhabi: Saadiyat, Yas | Ras Al Khaimah: Al Marjan</p>
-		<h3>Pricing</h3>
-		<p>Free consultation. Zero upfront. Payment only on successful match.</p>
-	</div>
+	<details class="mb-16">
+		<summary class="cursor-pointer font-semibold">How I Work</summary>
+		<div class="mt-4 space-y-3">
+			<p>I help property buyers in the UAE find homes that align with their lifestyle, individual needs and long-term goals.</p>
+			<p>I use AI tools to analyse client preferences and match property characteristics with their lifestyle. When a property does not meet the client's objectives, I may recommend postponing or reconsidering the purchase.</p>
+			<p>My clients value an individual approach, considered decisions and professional assessment of alternatives.</p>
+			<p>Areas of expertise: Dubai — Palm Jumeirah, Dubai Islands, Downtown, Marina; Abu Dhabi — Saadiyat, Yas; Ras Al Khaimah — Al Marjan.</p>
+			<p>Free consultation. No upfront payment. Payment only upon a successful match.</p>
+		</div>
+	</details>
 </BaseLayout>

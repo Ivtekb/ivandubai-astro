@@ -118,7 +118,7 @@ IHC упал на 2.44%. ADNOC Gas — на 2.90%. Пока акции деве�
 
 Хотите провести стресс-тест вашего портфеля под текущую ситуацию? [Напишите в Telegram](https://t.me/ivandubai_signal_bot) или на [ivan@ivandubai.xyz](mailto:ivan@ivandubai.xyz) — укажите «Стресс-тест март 2026».
 
-<a href="https://www.ivandubai.xyz/contact" style="display:inline-block;margin:1.5rem 0;padding:0.875rem 2.5rem;background:#000;color:#fff;text-decoration:none;border-radius:4px;font-size:1rem;font-weight:500;letter-spacing:0.05em;">СОБРАТЬ ПОРТФЕЛЬ</a>
+<a href="https://www.ivandubai.xyz/contact/" style="display:inline-block;margin:1.5rem 0;padding:0.875rem 2.5rem;background:#000;color:#fff;text-decoration:none;border-radius:4px;font-size:1rem;font-weight:500;letter-spacing:0.05em;">СОБРАТЬ ПОРТФЕЛЬ</a>
 
 <form action="https://formspree.io/f/movlvnnr" method="POST" style="margin-top:2rem;padding:2rem;border:1px solid #e5e7eb;border-radius:8px;">
   <h3 style="margin-bottom:1rem;font-size:1.1rem;font-weight:600;">Стресс-тест портфеля — март 2026</h3>

@@ -43,7 +43,7 @@ ValuStrat's September 2026 apartment valuation index shows:
 - **Dubai Silicon Oasis:** +2.7%
 - **Burj Khalifa area:** −21.7%
 - **Jumeirah Beach Residence:** −18.3%
-- **[Palm Jumeirah apartments](/en/projects/project-1):** −9.8%
+- **[Palm Jumeirah apartments](/en/projects/project-1/):** −9.8%
 
 Some affordable locations are recording better valuation performance than several established premium apartment addresses.
 
@@ -95,7 +95,7 @@ While residential prices are stabilising, business-related property segments con
 
 Supply conditions play an important role. When suitable premises are limited, tenants may face higher rents even as other parts of the property market cool.
 
-An investor evaluating a [warehouse or office](/en/blog/post-22) therefore faces a different set of questions from someone buying an apartment.
+An investor evaluating a [warehouse or office](/en/blog/post-22/) therefore faces a different set of questions from someone buying an apartment.
 
 ### What does this mean in practice?
 
@@ -115,7 +115,7 @@ Residential prices are broadly stabilising, although individual locations are mo
 
 And the more important the property decision, the less useful a single market average becomes.
 
-That's why, when [advising clients in Dubai](/en/contact), I start with comparable transactions, the economics of the individual property and the conditions for a realistic exit.
+That's why, when [advising clients in Dubai](/en/contact/), I start with comparable transactions, the economics of the individual property and the conditions for a realistic exit.
 
 **Which property, at what price, for what purpose?**
 

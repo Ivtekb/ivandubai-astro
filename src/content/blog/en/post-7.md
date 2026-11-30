@@ -65,7 +65,7 @@ In Dubai, external shocks—ranging from the 2008 global financial crisis to the
 In 2026, capital is migrating toward legal predictability. Official government promises here are consistently transformed into institutional reality.
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     DOWNLOAD FULL PDF REPORT
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "The Price of Fear March 2026" in message field</p>
