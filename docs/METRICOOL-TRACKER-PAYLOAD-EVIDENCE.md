@@ -1,6 +1,10 @@
 # Metricool Website Tracker payload evidence
 
-Evidence checked 29 November 2026 for WEBSITE-OPENSEO-STAGE-02B. The existing public Metricool tracker script was previously inspected read-only. Its `beTracker.t()` implementation overwrites `u` from `document.location.href`, `bw` / `bh` from the viewport, and `ref` from `document.referrer`, then sends an image GET to `tracker.metricool.com/c3po.jpg` with the existing public `hash`.
+Evidence checked 29 November 2026 for WEBSITE-OPENSEO-STAGE-02B. Git history records the previously inspected public Metricool tracker script at **379 bytes**, SHA-256 **`b4e62a8daa779d16b2c25d343db85f6501e334632b0eeafd7d9f5bc5b8f96367`**. Its inspected `beTracker.t()` implementation was:
+
+```js
+beTracker={t:function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}};
+```
 
 ## Sanitized payload behavior
 

@@ -9,38 +9,37 @@ const isEnglish = lang === 'en';
 
 <section
     id="privacy-consent"
-    class="fixed inset-x-3 bottom-3 z-[100] mx-auto hidden max-w-3xl rounded-2xl border border-main bg-main p-5 text-main shadow-xl sm:inset-x-6 sm:bottom-6 sm:p-6"
+    class="fixed inset-x-0 bottom-0 z-[100] mx-auto hidden max-w-3xl rounded-t-xl border border-main bg-main p-1 text-main shadow-lg sm:inset-x-6 sm:bottom-6 sm:rounded-xl sm:p-4"
     role="region"
-    aria-labelledby="privacy-consent-title"
+    aria-label={isEnglish ? 'Analytics consent' : 'Согласие на аналитику'}
     aria-live="polite"
     data-lang={lang}
 >
-    <h2 id="privacy-consent-title" class="mb-2 font-serif text-xl font-medium">
-        {isEnglish ? 'Optional analytics' : 'Необязательная аналитика'}
-    </h2>
-    <p class="mb-4 text-sm leading-relaxed">
-        {isEnglish
-            ? 'We use Google Analytics 4, Yandex.Metrica and Metricool to understand how visitors use this website. If you allow analytics, these services may process visited page paths, browser and device details, and an IP address for statistics. You can change your choice at any time in privacy settings.'
-            : 'Мы используем Google Analytics 4, Яндекс.Метрику и Metricool, чтобы понимать, как посетители пользуются сайтом. Если вы разрешите аналитику, сервисы могут обрабатывать посещённые страницы, сведения о браузере и устройстве, а также IP-адрес для статистики. Вы можете изменить выбор в настройках конфиденциальности в любой момент.'}
-        <a class="ml-1 underline underline-offset-2" href={isEnglish ? '/en/privacy/' : '/privacy/'}>
-            {isEnglish ? 'Privacy Policy' : 'Политика конфиденциальности'}
-        </a>
-    </p>
-    <div class="grid grid-cols-2 gap-3">
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+        <p class="m-0 min-w-0 flex-1 text-sm leading-tight">
+            {isEnglish
+                ? 'We use Google Analytics, Yandex.Metrica and Metricool to improve our website and its content. You can change your preferences at any time.'
+                : 'Мы используем Google Analytics, Яндекс.Метрику и Metricool, чтобы улучшать сайт и его содержание. Вы можете изменить свой выбор в любое время.'}
+            {' '}<a class="underline underline-offset-2" href={isEnglish ? '/en/privacy/' : '/privacy/'}>
+                {isEnglish ? 'Privacy Policy' : 'Политика конфиденциальности'}
+            </a>
+        </p>
+        <div class="grid grid-cols-2 gap-2 sm:w-64 sm:shrink-0">
         <button
             type="button"
-            class="rounded-full border border-main bg-main px-4 py-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+            class="min-h-11 rounded-full border border-main bg-main px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
             data-consent-choice="granted"
         >
-            {isEnglish ? 'Allow analytics' : 'Разрешить аналитику'}
+            {isEnglish ? 'Allow' : 'Разрешить'}
         </button>
         <button
             type="button"
-            class="rounded-full border border-main bg-main px-4 py-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+            class="min-h-11 rounded-full border border-main bg-main px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
             data-consent-choice="denied"
         >
-            {isEnglish ? 'Reject analytics' : 'Отклонить аналитику'}
+            {isEnglish ? 'Reject' : 'Отклонить'}
         </button>
+        </div>
     </div>
 </section>
 
