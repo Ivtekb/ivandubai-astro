@@ -1,0 +1,48 @@
+---
+interface Props {
+    lang: 'ru' | 'en';
+}
+
+const { lang } = Astro.props;
+const isEnglish = lang === 'en';
+---
+
+<section
+    id="privacy-consent"
+    class="fixed inset-x-0 bottom-0 z-[100] mx-auto hidden max-w-3xl rounded-t-xl border border-main bg-main p-1 text-main shadow-lg sm:inset-x-6 sm:bottom-6 sm:rounded-xl sm:p-4"
+    role="region"
+    aria-label={isEnglish ? 'Analytics consent' : 'Согласие на аналитику'}
+    aria-live="polite"
+    data-lang={lang}
+>
+    <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-6">
+        <p class="m-0 min-w-0 flex-1 text-sm leading-tight">
+            {isEnglish
+                ? 'We use Google Analytics, Yandex.Metrica and Metricool to improve our website and its content. You can change your preferences at any time.'
+                : 'Мы используем Google Analytics, Яндекс.Метрику и Metricool, чтобы улучшать сайт и его содержание. Вы можете изменить свой выбор в любое время.'}
+            {' '}<a class="underline underline-offset-2" href={isEnglish ? '/en/privacy/' : '/privacy/'}>
+                {isEnglish ? 'Privacy Policy' : 'Политика конфиденциальности'}
+            </a>
+        </p>
+        <div class="grid grid-cols-2 gap-2 sm:w-64 sm:shrink-0">
+        <button
+            type="button"
+            class="min-h-11 rounded-full border border-main bg-main px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+            data-consent-choice="granted"
+        >
+            {isEnglish ? 'Allow' : 'Разрешить'}
+        </button>
+        <button
+            type="button"
+            class="min-h-11 rounded-full border border-main bg-main px-3 text-sm font-medium hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2"
+            data-consent-choice="denied"
+        >
+            {isEnglish ? 'Reject' : 'Отклонить'}
+        </button>
+        </div>
+    </div>
+</section>
+
+<script>
+    import '../scripts/consent-manager.js';
+</script>

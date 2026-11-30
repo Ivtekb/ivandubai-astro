@@ -81,7 +81,8 @@ const siteConfig = {
         { text: 'Блог', href: '/blog' },
         { text: 'Вопросы и Ответы', href: '/faq' },
         { text: 'Контакты', href: '/contact' },
-        { text: 'Правовая информация', href: '/terms' }
+        { text: 'Правовая информация', href: '/terms' },
+        { text: 'Политика конфиденциальности', href: '/privacy' }
     ],
     socialLinks: [
         { text: 'X', href: 'https://x.com/IvanFromDubai' },
