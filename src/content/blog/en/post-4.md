@@ -56,7 +56,7 @@ It's about having a **Buffer** and a **Plan B**. I have analyzed the financial i
 Get access to the full Risk Matrix, LTV Benchmarks, and the 2026 Capital Allocation Guide to run your own stress-test.
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     DOWNLOAD THE STRATEGY GUIDE
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "50/50 Strategy" in the message field</p>

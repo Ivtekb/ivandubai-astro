@@ -95,7 +95,7 @@ Reach out directly to structure your investment strategy.
 ---
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     STRUCTURE YOUR COMMERCIAL PORTFOLIO
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "Commercial Portfolio Strategy" in message field</p>

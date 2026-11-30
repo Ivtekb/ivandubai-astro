@@ -94,7 +94,7 @@ With available budget, consider entry into Jumeirah Golf Estates or promising Ab
 Submit request via form below — my analyst will send selection with station map binding and traffic analysis.
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     GET ETIHAD RAIL 2026 SELECTION
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "Etihad Rail 2026" in message field</p>

@@ -208,7 +208,7 @@ Official ICP and GDRFA channels provide 24/7 support and tools for rapid status/
 - **Coordination** with developer, bank and DLD / Investors Hub
 - **Post-transaction processes:** rental launch, service, reporting
 
-Want analysis for your scenario? → [Telegram bot](https://t.me/ivandubai_signal_bot) or [Contact](/en/contact/)
+Want analysis for your scenario? → [Telegram bot](https://t.me/ivandubai_signal_bot) or [Contact](/en/contact)
 
 ---
 
@@ -220,7 +220,7 @@ Are you currently considering property for Golden Visa or planning the corporate
 
 ## You Might Find Interesting
 
-[Cases](/en/cases/) | [Projects](/en/projects/) | [Blog](/en/blog/)
+[Cases](/en/cases) | [Projects](/en/projects) | [Blog](/en/blog)
 
 Find your next resonance:  
 [Medium](https://medium.com/@ivtekb) | [Substack](https://substack.com/@ivanfromdubai) | [LinkedIn](https://www.linkedin.com/in/ivanfromdubai)  

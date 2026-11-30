@@ -125,7 +125,7 @@ Price: on request
 
 <div class="flex justify-center mb-10">
   <a 
-    href="/en/contact/"
+    href="/en/contact"
     class="px-8 py-3 rounded-full border border-black font-serif italic text-lg hover:bg-black hover:text-white transition-colors no-underline"
     style="color: inherit;"
   >

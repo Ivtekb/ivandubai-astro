@@ -80,7 +80,7 @@ No apocalypse delivered. A window worth paying attention to — that's what's he
 ---
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     BUILD YOUR PORTFOLIO
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "DLD Data Analysis" in message field</p>

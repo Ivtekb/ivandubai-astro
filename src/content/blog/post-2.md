@@ -136,7 +136,7 @@ twitter:
 ---
 
 **Это может быть интересно:**  
-<a href="/cases/">Кейсы</a> | <a href="/projects/">Проекты</a>
+<a href="/cases">Кейсы</a> | <a href="/projects">Проекты</a>
 
 ---
 

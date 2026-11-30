@@ -70,7 +70,7 @@ If you are still renting, you are simply paying someone else's mortgage. The Q1 
 ---
 
 <div style="margin: 2rem 0; text-align: center;">
-  <a href="/en/contact/" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
+  <a href="/en/contact" style="display: inline-block; padding: 1rem 2rem; background: #000; color: #fff; text-decoration: none; font-weight: 500; border-radius: 4px;">
     BUILD YOUR PORTFOLIO
   </a>
   <p style="margin-top: 0.5rem; font-size: 0.875rem; color: #666;">Type "Q1 2026 Market Analysis" in message field</p>

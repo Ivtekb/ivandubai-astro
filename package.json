@@ -7,7 +7,7 @@
         "start": "astro dev",
         "build": "astro build",
         "preview": "astro preview",
-        "test:privacy": "node --test tests/analytics-privacy.test.mjs tests/consent-manager.test.mjs",
+        "test:privacy": "node --test tests/analytics-privacy.test.mjs tests/consent-manager.test.mjs tests/canonical-internal-links.test.mjs",
         "astro": "astro"
     },
     "dependencies": {
