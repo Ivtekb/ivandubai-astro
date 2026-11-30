@@ -66,23 +66,23 @@ const siteConfig = {
     },
     headerNavLinks: [
         { text: 'Главная', href: '/' },
-        { text: 'Моя история', href: '/about' },
-        { text: 'Проекты', href: '/projects' },
-        { text: 'Кейсы', href: '/cases' },
-        { text: 'Блог', href: '/blog' },
-        { text: 'Вопросы и Ответы', href: '/faq' },
-        { text: 'Контакты', href: '/contact' }
+        { text: 'Моя история', href: '/about/' },
+        { text: 'Проекты', href: '/projects/' },
+        { text: 'Кейсы', href: '/cases/' },
+        { text: 'Блог', href: '/blog/' },
+        { text: 'Вопросы и Ответы', href: '/faq/' },
+        { text: 'Контакты', href: '/contact/' }
     ],
     footerNavLinks: [
         { text: 'Главная', href: '/' },
-        { text: 'Моя история', href: '/about' },
-        { text: 'Проекты', href: '/projects' },
-        { text: 'Кейсы', href: '/cases' },
-        { text: 'Блог', href: '/blog' },
-        { text: 'Вопросы и Ответы', href: '/faq' },
-        { text: 'Контакты', href: '/contact' },
-        { text: 'Правовая информация', href: '/terms' },
-        { text: 'Политика конфиденциальности', href: '/privacy' }
+        { text: 'Моя история', href: '/about/' },
+        { text: 'Проекты', href: '/projects/' },
+        { text: 'Кейсы', href: '/cases/' },
+        { text: 'Блог', href: '/blog/' },
+        { text: 'Вопросы и Ответы', href: '/faq/' },
+        { text: 'Контакты', href: '/contact/' },
+        { text: 'Правовая информация', href: '/terms/' },
+        { text: 'Политика конфиденциальности', href: '/privacy/' }
     ],
     socialLinks: [
         { text: 'X', href: 'https://x.com/IvanFromDubai' },
