@@ -72,6 +72,8 @@ function safePageContext(referrerInput = state.currentPageReferrer ?? document.r
 
 function loadGoogleTag() {
     if (state.gaLoaded || !state.active || !IS_PUBLIC_HOST) return;
+    const context = safePageContext();
+    if (!context) return;
     state.gaLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
@@ -93,17 +95,14 @@ function loadGoogleTag() {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
     document.head.appendChild(script);
-    const context = safePageContext();
     gtag('js', new Date());
     const config = {
         send_page_view: false,
         allow_google_signals: false,
         allow_ad_personalization_signals: false
     };
-    if (context) {
-        config.page_location = context.pageUrl;
-        config.page_referrer = context.referrer;
-    }
+    config.page_location = context.pageUrl;
+    config.page_referrer = context.referrer;
     gtag('config', GA_ID, config);
 }
 
@@ -280,6 +279,7 @@ function handlePageLoad() {
     state.currentPageUrl = nextPageUrl;
     if (state.currentChoice === null) showConsent();
     if (!state.active) return;
+    loadGoogleTag();
     sendPageView(state.currentPageReferrer);
     trackSuccessfulContactRedirect();
 }

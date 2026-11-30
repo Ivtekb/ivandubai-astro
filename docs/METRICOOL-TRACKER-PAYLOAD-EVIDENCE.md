@@ -1,23 +1,23 @@
 # Metricool Website Tracker payload evidence
 
-Checked 29 November 2026 for WEBSITE-OPENSEO-STAGE-02B. The public script at `https://tracker.metricool.com/resources/be.js` was fetched for read-only inspection (379 bytes; SHA-256 `b4e62a8daa779d16b2c25d343db85f6501e334632b0eeafd7d9f5bc5b8f96367`). Its `beTracker.t()` implementation:
+Evidence checked 29 November 2026 for WEBSITE-OPENSEO-STAGE-02B. The existing public Metricool tracker script was previously inspected read-only. Its `beTracker.t()` implementation overwrites `u` from `document.location.href`, `bw` / `bh` from the viewport, and `ref` from `document.referrer`, then sends an image GET to `tracker.metricool.com/c3po.jpg` with the existing public `hash`.
 
-```js
-beTracker={t:function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}};
-```
+## Sanitized payload behavior
 
-## Observed fields and scope
+The official tracker remains in use. Before invoking it, `emitMetricoolPageView()` temporarily supplies a sanitized page URL and referrer, calls the tracker, and restores the browser URL and referrer immediately afterward. The function skips the hit when the page URL is unsafe or the temporary override fails.
 
-- `u`: full current page URL, including every query parameter and fragment.
-- `ref`: full `document.referrer` when non-empty.
-- `bw` / `bh`: viewport width and height.
-- `hash`: the existing public Metricool tracker identifier supplied by the site.
-- Transport: an image GET to `tracker.metricool.com/c3po.jpg`.
+- `u` contains the same-site page path and only validated `utm_source`, `utm_medium`, `utm_campaign` and `utm_content` values. Arbitrary query parameters and fragments are excluded.
+- Same-site `ref` may retain a safe local path plus validated UTM values; it excludes arbitrary query parameters and fragments.
+- External `ref` is retained as the HTTPS origin only for the confirmed source allowlist (including search, AI and social channels). Paths, query strings and fragments are removed. Identifying, insecure, or unrecognized referrers are discarded.
+- `bw`, `bh` and the existing public `hash` remain part of the tracker request.
+- The official Website Tracker remains page-view-only; form contents, CTA details and arbitrary link text are not passed to it.
 
-The script does not expose a documented argument to replace `u` or `ref`; it overwrites those values from browser state. Therefore, calling the existing API without filtering can send arbitrary query strings and external referrers. The implementation calls the official tracker with a temporary same-origin sanitized URL and sanitized internal referrer, then restores the visitor's address bar and `document.referrer` synchronously. The actual downloaded tracker was executed against a synthetic browser context with the image request intercepted in memory: the captured query keys were `hash`, `u`, `bw`, `bh`, and `ref`; `u` retained only the path and allowlisted UTM values; `ref` contained only a clean same-site path. Synthetic `success=true` and `email` query values were absent. No request was sent to Metricool during this check.
+The regression tests in `tests/analytics-privacy.test.mjs` exercise the actual tracker wrapper with a synthetic tracker callback. They verify sanitized same-site attribution, safe external-origin attribution (including `https://claude.ai/` from a synthetic deep URL), removal of email and success parameters, restoration of the visitor's original URL/referrer, and skipping unsafe paths.
 
-## Effect and alternatives
+An isolated headless browser run on 30 November 2026 mapped `www.ivandubai.xyz` to a local preview through a localhost-only proxy while leaving `IS_PUBLIC_HOST` unchanged. The Metricool script response used a local fixture matching the previously inspected `beTracker.t()` behavior; the resulting beacon was intercepted and blocked before egress. The observed synthetic payload retained `utm_source=claude.ai`, `utm_medium=social`, `utm_campaign=synthetic_campaign`, `utm_content=lead_form`, and `ref=https://claude.ai/`, while the `email` query and fragment were absent. The browser test also observed no analytics requests before a choice, none after rejection, the expected three provider scripts and a Metricool beacon after consent (all intercepted), three page-view events for initial load, SPA navigation and Back, and no additional provider requests after withdrawal and reload. Formspree remained rendered and enabled; no form was submitted. No request was sent to Metricool or production analytics.
 
-Normal page views, viewport measurement, tracker ID and approved UTM attribution remain. Metricool no longer receives arbitrary query values, fragments, or external referrer details; external campaign attribution remains available through validated `utm_source`, `utm_medium`, `utm_campaign` and `utm_content`. This reduces Metricool's raw-referrer detail while preserving its page-view function. Google Analytics and Yandex.Metrica receive the fixed reviewed interaction events; the official Metricool Website Tracker remains page-view-only.
+## Scope and measurement effect
 
-Alternatives are: use a first-party server-side relay that validates and forwards a reduced payload (requires backend work and operational cost); replace/maintain a custom Metricool-compatible client (would no longer be the official tracker and its endpoint contract may change); or disable Metricool (would remove the already approved integration). The selected temporary same-origin context keeps the official tracker and avoids new services or dependencies. The implementation falls back to skipping the Metricool hit if the browser refuses the temporary same-origin history/referrer override, so it never sends an unfiltered URL.
+Page views, viewport dimensions, tracker ID, approved UTM attribution, and safe external referrer origins are retained. Metricool no longer receives full external referrer paths, query strings or fragments, nor arbitrary page query values. This reduces referrer detail while preserving channel-level attribution. The rest of the official Tracker behavior is unchanged.
+
+Alternative approaches such as a first-party relay or replacing the official Tracker would add a backend or require maintaining an undocumented endpoint contract. They are not part of this approved change.

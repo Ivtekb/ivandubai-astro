@@ -179,6 +179,34 @@ test('grant loads only the three approved tags and sends one manual view per Ast
     assert.equal(metricoolRequests[1].referrer, firstSpaView[2].page_referrer);
 });
 
+test('D2: GA4 waits for a safe page context and loads on the next safe Astro route', async () => {
+    const browser = makeBrowser({ choice: 'granted', href: 'https://www.ivandubai.xyz/person%40example.com' });
+    await loadManager();
+
+    assert.equal(browser.scripts.some(({ src }) => src.includes('googletagmanager.com')), false);
+    assert.equal(browser.window.dataLayer, undefined);
+    browser.document.dispatch('astro:page-load'); // initial load echo on the unsafe route
+    assert.equal(browser.scripts.some(({ src }) => src.includes('googletagmanager.com')), false);
+
+    browser.url.pathname = '/contact/';
+    browser.document.dispatch('astro:page-load');
+
+    const googleScripts = browser.scripts.filter(({ src }) => src.includes('googletagmanager.com'));
+    assert.equal(googleScripts.length, 1);
+    const commands = browser.window.dataLayer.map((args) => [...args]);
+    const pageViews = commands.filter(([type, name]) => type === 'event' && name === 'page_view');
+    assert.equal(pageViews.length, 1);
+    assert.equal(pageViews[0][2].page_location, 'https://www.ivandubai.xyz/contact/');
+
+    browser.url.pathname = '/person%40example.com'; // unsafe synthetic Back destination
+    browser.document.dispatch('astro:page-load');
+    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 1);
+    browser.url.pathname = '/contact/'; // safe Back/Forward restoration
+    browser.document.dispatch('astro:page-load');
+    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 2);
+    assert.doesNotMatch(JSON.stringify(browser.window.dataLayer), /person%40example|person@example/);
+});
+
 test('N5: safe legacy Yandex goals remain available without forwarding clicked URLs or labels', async () => {
     const browser = makeBrowser({ choice: 'granted' });
     await loadManager();
