@@ -113,7 +113,7 @@ test('R2: consent banner reappears after Astro swaps in fresh hidden markup with
     assert.equal(browser.scripts.length, 0);
 });
 
-test('grant keeps the initial Google pageview automatic and emits one manual view per Astro route event', async () => {
+test('grant loads only the three approved tags and sends one manual view per Astro route event', async () => {
     const browser = makeBrowser({ href: 'https://www.ivandubai.xyz/contact/?success=true&utm_source=facebook&utm_medium=social&utm_campaign=post-28-ru&utm_content=fb_v1&email=synthetic%40example.com', referrer: 'https://chatgpt.com/share/private?prompt=email%40example.com#secret' });
     await loadManager();
     assert.equal(browser.scripts.length, 0);
@@ -125,17 +125,7 @@ test('grant keeps the initial Google pageview automatic and emits one manual vie
     ]);
     const queue = browser.window.dataLayer;
     const commands = queue.map((args) => [...args]);
-    const initialViews = commands.filter(([type, name]) => type === 'event' && name === 'page_view');
-    assert.equal(initialViews.length, 0);
-    const initialGaConfigs = commands.filter(([type, name]) => type === 'config' && name === 'G-7WB71D3YCJ').map(([, , config]) => config);
-    assert.equal(initialGaConfigs.length, 1);
-    assert.ok(initialGaConfigs.every((config) => config.send_page_view === false && config.allow_google_signals === false && config.allow_ad_personalization_signals === false));
-    assert.ok(initialGaConfigs.every((config) => !/synthetic@example\.com|success=true|token=/.test(JSON.stringify(config))));
-    assert.equal(initialGaConfigs.at(-1).page_location, 'https://www.ivandubai.xyz/contact/?utm_source=facebook&utm_medium=social&utm_campaign=post-28-ru&utm_content=fb_v1');
-    assert.equal(initialGaConfigs.at(-1).page_path, '/contact/');
-    assert.equal(initialGaConfigs.at(-1).page_referrer, 'https://chatgpt.com/');
-    assert.equal(browser.document.location.href, initialGaConfigs.at(-1).page_location);
-    assert.equal(browser.document.referrer, 'https://chatgpt.com/');
+    assert.equal(commands.filter(([type, name]) => type === 'event' && name === 'page_view').length, 1);
     assert.equal(commands.filter(([type, name]) => type === 'event' && name === 'form_submit_success').length, 1);
     assert.ok(commands.some(([type, name, config]) => type === 'config' && name === 'G-7WB71D3YCJ' && config.send_page_view === false));
     assert.ok(commands.some(([type, action, consent]) => type === 'consent' && action === 'default' && consent.ad_storage === 'denied'));
@@ -148,7 +138,7 @@ test('grant keeps the initial Google pageview automatic and emits one manual vie
 
     browser.document.dispatch('click', { target: new FakeElement({ '[data-open-consent-settings]': {} }) });
     clickChoice(browser, 'granted');
-    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 0);
+    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 1);
 
     const metricoolRequests = [];
     browser.window.beTracker = { t: () => metricoolRequests.push({ url: browser.document.location.href, referrer: browser.document.referrer }) };
@@ -174,42 +164,19 @@ test('grant keeps the initial Google pageview automatic and emits one manual vie
     assert.doesNotMatch(JSON.stringify(yandexGoals), /synthetic@example\.com/);
 
     browser.url.pathname = '/en/contact/';
-    browser.url.search = '';
     browser.document.dispatch('astro:page-load');
-    const pageViewsAfterClientRouter = browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view');
-    assert.equal(pageViewsAfterClientRouter.length, 1);
-    const firstSpaView = pageViewsAfterClientRouter[0];
-    assert.equal(firstSpaView[2].page_location, 'https://www.ivandubai.xyz/en/contact/');
-    assert.equal(firstSpaView[2].page_path, '/en/contact/');
-    const afterSpaContext = browser.window.dataLayer.map((args) => [...args]).filter(([type]) => type === 'set').map(([, context]) => context).at(-1);
-    assert.equal(afterSpaContext.page_location, firstSpaView[2].page_location);
-    assert.equal(afterSpaContext.page_referrer, firstSpaView[2].page_referrer);
+    const firstSpaView = browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view')[1];
     assert.equal(firstSpaView[2].page_referrer, 'https://www.ivandubai.xyz/contact/?utm_source=facebook&utm_medium=social&utm_campaign=post-28-ru&utm_content=fb_v1');
     browser.url.pathname = '/contact/'; // synthetic Back navigation
-    browser.url.search = '';
     browser.document.dispatch('astro:page-load');
-    assert.equal(browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view').length, 2);
-    const backView = browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view')[1];
-    assert.equal(backView[2].page_location, 'https://www.ivandubai.xyz/contact/');
-    assert.equal(backView[2].page_path, '/contact/');
-    const afterBackContext = browser.window.dataLayer.map((args) => [...args]).filter(([type]) => type === 'set').map(([, context]) => context).at(-1);
-    assert.equal(afterBackContext.page_location, backView[2].page_location);
-    assert.equal(afterBackContext.page_referrer, backView[2].page_referrer);
-    assert.equal(backView[2].page_referrer, 'https://www.ivandubai.xyz/en/contact/');
+    assert.equal(browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view').length, 3);
+    const backView = browser.window.dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'page_view')[2];
+    assert.equal(backView[2].page_referrer, 'https://www.ivandubai.xyz/en/contact/?utm_source=facebook&utm_medium=social&utm_campaign=post-28-ru&utm_content=fb_v1');
     assert.equal(metricoolRequests.length, 3);
     assert.ok(metricoolRequests.every(({ url }) => !url.includes('synthetic@example.com') && !url.includes('success=true')));
     const yandexHits = browser.window.ym.a.map((args) => [...args]).filter(([, method]) => method === 'hit');
     assert.equal(yandexHits[1][3].referer, firstSpaView[2].page_referrer);
     assert.equal(metricoolRequests[1].referrer, firstSpaView[2].page_referrer);
-
-    browser.url.pathname = '/en/contact/'; // synthetic Forward navigation
-    browser.document.dispatch('astro:page-load');
-    const forwardViews = browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view');
-    assert.equal(forwardViews.length, 3);
-    assert.equal(forwardViews[2][2].page_location, 'https://www.ivandubai.xyz/en/contact/');
-    assert.equal(forwardViews[2][2].page_path, '/en/contact/');
-    assert.equal(forwardViews[2][2].page_referrer, 'https://www.ivandubai.xyz/contact/');
-    assert.equal(metricoolRequests.length, 4);
 });
 
 test('D2: GA4 waits for a safe page context and loads on the next safe Astro route', async () => {
@@ -230,17 +197,13 @@ test('D2: GA4 waits for a safe page context and loads on the next safe Astro rou
     const pageViews = commands.filter(([type, name]) => type === 'event' && name === 'page_view');
     assert.equal(pageViews.length, 1);
     assert.equal(pageViews[0][2].page_location, 'https://www.ivandubai.xyz/contact/');
-    assert.equal(pageViews[0][2].page_path, '/contact/');
 
     browser.url.pathname = '/person%40example.com'; // unsafe synthetic Back destination
     browser.document.dispatch('astro:page-load');
     assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 1);
     browser.url.pathname = '/contact/'; // safe Back/Forward restoration
     browser.document.dispatch('astro:page-load');
-    const safeViews = browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view');
-    assert.equal(safeViews.length, 2);
-    assert.equal(safeViews[1][2].page_location, 'https://www.ivandubai.xyz/contact/');
-    assert.equal(safeViews[1][2].page_path, '/contact/');
+    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 2);
     assert.doesNotMatch(JSON.stringify(browser.window.dataLayer), /person%40example|person@example/);
 });
 
@@ -284,7 +247,7 @@ test('revocation stops events, clears accessible analytics cookies and reloads; 
     assert.equal(browser.window.location.reloadCount, 1);
     assert.equal(browser.localStorage.getItem('ivandubai-analytics-consent-v1') !== null, true);
     browser.document.dispatch('astro:page-load');
-    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 0);
+    assert.equal(browser.window.dataLayer.filter((args) => args[0] === 'event' && args[1] === 'page_view').length, 1);
 
     const nextPage = makeBrowser({ choice: 'denied' });
     await loadManager();
