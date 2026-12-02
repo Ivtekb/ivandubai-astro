@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import siteConfig from '../data/site-config';
+import { serviceItemList } from '../data/services-related-content';
+
+const servicesPage = (await getCollection('pages')).find(({ id }) => id === 'services');
+if (!servicesPage) throw new Error('Missing services content entry');
+
+const { title, seo } = servicesPage.data;
+const { Content } = await render(servicesPage);
+const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${siteConfig.website}/services/#service-list`,
+    name: 'На этой странице',
+    numberOfItems: serviceItemList.length,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: serviceItemList.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: `${siteConfig.website}/services/#${item.id}`
+    }))
+};
+---
+
+<BaseLayout title={seo?.title ?? title} description={seo?.description} image={seo?.image} showHeader={false}>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <article class="services-page mb-16 sm:mb-24">
+        <header class="mb-8">
+            <h1 class="text-3xl leading-tight font-serif font-medium sm:text-5xl sm:leading-tight">{title}</h1>
+        </header>
+        <div class="services-content max-w-none prose sm:prose-lg">
+            <Content />
+        </div>
+    </article>
+</BaseLayout>
