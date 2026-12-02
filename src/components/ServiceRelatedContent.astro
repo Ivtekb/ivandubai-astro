@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import { serviceRelatedContent, type ServiceId } from '../data/services-related-content';
+
+type Props = { serviceId: ServiceId };
+const { serviceId } = Astro.props;
+const language = Astro.url.pathname.startsWith('/en/') ? 'en' : 'ru';
+const mapping = serviceRelatedContent[serviceId][language];
+const items: { href: string; title: string; description?: string }[] = [];
+
+if (mapping.blog.length) {
+    const entries = await getCollection('blog');
+    for (const id of mapping.blog) {
+        const entry = entries.find((candidate) => candidate.id === id && (language === 'en' ? candidate.id.startsWith('en/') : !candidate.id.startsWith('en/')));
+        if (entry) items.push({ href: `${language === 'en' ? '/en' : ''}/blog/${entry.id.replace(/^en\//, '')}/`, title: entry.data.title, description: entry.data.excerpt });
+    }
+}
+
+if (mapping.cases.length) {
+    const entries = await getCollection('cases');
+    for (const id of mapping.cases) {
+        const entry = entries.find((candidate) => candidate.id === id && (language === 'en' ? candidate.id.startsWith('en/') : !candidate.id.startsWith('en/')));
+        if (entry) items.push({ href: `${language === 'en' ? '/en' : ''}/cases/${entry.id.replace(/^en\//, '')}/`, title: entry.data.title, description: entry.data.description });
+    }
+}
+
+if (mapping.projects.length) {
+    const entries = await getCollection('projects');
+    for (const id of mapping.projects) {
+        const entry = entries.find((candidate) => candidate.id === id && (language === 'en' ? candidate.id.startsWith('en/') : !candidate.id.startsWith('en/')));
+        if (entry) items.push({ href: `${language === 'en' ? '/en' : ''}/projects/${entry.id.replace(/^en\//, '')}/`, title: entry.data.title, description: entry.data.description });
+    }
+}
+
+const visibleItems = items.slice(0, 3);
+---
+
+{visibleItems.length > 0 && (
+    <aside aria-label={language === 'en' ? 'Related material' : 'Связанные материалы'}>
+        <ul>
+            {visibleItems.map((item) => (
+                <li>
+                    <a href={item.href}>{item.title}</a>
+                    {item.description && <p>{item.description}</p>}
+                </li>
+            ))}
+        </ul>
+    </aside>
+)}

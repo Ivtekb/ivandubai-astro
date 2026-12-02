@@ -7,7 +7,9 @@ const seoSchema = z.object({
     image: z
         .object({
             src: z.string(),
-            alt: z.string().optional()
+            alt: z.string().optional(),
+            width: z.number().int().positive().optional(),
+            height: z.number().int().positive().optional()
         })
         .optional(),
     pageType: z.enum(['website', 'article']).default('website')

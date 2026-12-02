@@ -11,7 +11,7 @@ const facebookLink = siteConfig.socialLinks.find((link) => link.text === 'Facebo
     <nav aria-label={isEnglish ? 'Main navigation' : 'Основная навигация'} class="mb-4 flex flex-wrap gap-x-6 gap-y-2">
         <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/`}>{isEnglish ? 'Home' : 'Главная'}</a>
         <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/about/`}>{isEnglish ? 'About' : 'Моя история'}</a>
-        <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/projects/`}>{isEnglish ? 'Projects' : 'Проекты'}</a>
+        <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/projects/`}>{isEnglish ? 'Projects' : 'Проекты'}</a>{!isEnglish && <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href="/services/">Услуги</a>}
         <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/cases/`}>{isEnglish ? 'Cases' : 'Кейсы'}</a>
         <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/blog/`}>{isEnglish ? 'Blog' : 'Блог'}</a>
         <a class="whitespace-nowrap font-serif hover:underline hover:underline-offset-2" href={`${prefix}/faq/`}>{isEnglish ? 'FAQ' : 'Вопросы и Ответы'}</a>
