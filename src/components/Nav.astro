@@ -62,21 +62,24 @@ const navLinks = (siteConfig.headerNavLinks || [])
         </ul>
         <div class="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
             <nav class="language-switcher flex items-center gap-1 text-sm sm:gap-2" aria-label={isEnglish ? 'Language' : 'Язык'} data-service-anchors={JSON.stringify([...serviceAnchorIds])}>
-                {isEnglish
-                    ? <span lang="en" aria-current="page" class="font-semibold text-main">EN</span>
-                    : <span lang="ru" aria-current="page" class="font-semibold text-main">RU</span>}
-                <span aria-hidden="true" class="text-main/50">|</span>
-                {switchTarget ? (
-                    <a
-                        lang={isEnglish ? 'ru' : 'en'}
-                        hreflang={isEnglish ? 'ru' : 'en'}
-                        data-language-switch-target
-                        data-base-href={switchTarget}
-                        href={switchTarget}
-                        class="text-main/70 hover:text-main hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                    >{isEnglish ? 'RU' : 'EN'}</a>
+                {isEnglish ? (
+                    switchTarget ? (
+                        <a lang="ru" hreflang="ru" data-language-switch-target data-base-href={switchTarget} href={switchTarget} class="text-main/70 hover:text-main hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">RU</a>
+                    ) : (
+                        <span lang="ru" aria-disabled="true" class="cursor-not-allowed text-main/40">RU</span>
+                    )
                 ) : (
-                    <span lang={isEnglish ? 'ru' : 'en'} aria-disabled="true" class="cursor-not-allowed text-main/40">{isEnglish ? 'RU' : 'EN'}</span>
+                    <span lang="ru" aria-current="page" class="font-semibold text-main">RU</span>
+                )}
+                <span aria-hidden="true" class="text-main/50">|</span>
+                {isEnglish ? (
+                    <span lang="en" aria-current="page" class="font-semibold text-main">EN</span>
+                ) : (
+                    switchTarget ? (
+                        <a lang="en" hreflang="en" data-language-switch-target data-base-href={switchTarget} href={switchTarget} class="text-main/70 hover:text-main hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">EN</a>
+                    ) : (
+                        <span lang="en" aria-disabled="true" class="cursor-not-allowed text-main/40">EN</span>
+                    )
                 )}
             </nav>
             <ThemeToggle />
