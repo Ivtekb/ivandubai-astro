@@ -44,3 +44,15 @@ export const serviceItemList: { id: ServiceId; name: string }[] = [
     { id: 'construction-renovation', name: 'Как организовать строительство или ремонт, находясь в другой стране?' },
     { id: 'residency-banking', name: 'Резидентство и банковские вопросы' }
 ];
+
+export const serviceItemListEn: { id: ServiceId; name: string }[] = [
+    { id: 'real-estate', name: 'Buying, Selling and Renting Property' },
+    { id: 'property-presentation', name: 'How can the architecture and distinctive features of a new development be presented?' },
+    { id: 'mortgage-finance', name: 'Mortgages and Property Finance' },
+    { id: 'property-supervision', name: 'Property Management and Supervision' },
+    { id: 'property-care', name: 'How do you keep an apartment or villa in good condition?' },
+    { id: 'property-inspection', name: 'Property Inspection and Handover' },
+    { id: 'architecture-design', name: 'Architecture, Construction and Renovation' },
+    { id: 'construction-renovation', name: 'How do you manage construction or renovation while living abroad?' },
+    { id: 'residency-banking', name: 'Residency and Banking' }
+];

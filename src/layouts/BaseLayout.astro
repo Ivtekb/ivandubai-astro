@@ -6,17 +6,25 @@ import Header from '../components/Header.astro';
 import Nav from '../components/Nav.astro';
 import ConsentManager from '../components/ConsentManager.astro';
 import siteConfig from '../data/site-config';
+import { getCollection } from 'astro:content';
+import { buildAvailableRoutes } from '../data/locale-routes.js';
 
 export type Props = HeadProps & { showHeader?: boolean };
 
 const { showHeader = true, ...rest } = Astro.props;
 const head = { ...siteConfig, ...rest };
 const lang = /^\/en(?:\/|$)/.test(Astro.url.pathname) ? 'en' : 'ru';
+const routeCollections = await Promise.all([
+    getCollection('blog'),
+    getCollection('cases'),
+    getCollection('projects')
+]);
+const availableRoutes = buildAvailableRoutes(routeCollections);
 ---
 <!doctype html>
 <html lang={lang} class="antialiased break-words">
     <head>
-        <BaseHead {...head} />
+        <BaseHead {...head} availableRoutes={availableRoutes} />
         <script>
             if (localStorage.theme === 'dark') {
                 document.documentElement.classList.add('dark');
@@ -27,7 +35,7 @@ const lang = /^\/en(?:\/|$)/.test(Astro.url.pathname) ? 'en' : 'ru';
     </head>
     <body class="bg-main text-main">
         <div class="flex flex-col min-h-screen px-4 md:px-8">
-            <Nav />
+            <Nav availableRoutes={availableRoutes} />
             {showHeader && <Header />}
             <main class="grow w-full max-w-3xl mx-auto">
                 <slot />
