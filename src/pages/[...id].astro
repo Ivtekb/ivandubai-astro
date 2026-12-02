@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 export async function getStaticPaths() {
     const pages = await getCollection('pages');
     return pages
-        .filter(page => page.id !== 'en' && page.id !== 'services')
+        .filter(page => page.id !== 'en' && page.id !== 'services' && page.id !== 'en/services')
         .map((page) => {
             return {
                 params: { id: page.id },
