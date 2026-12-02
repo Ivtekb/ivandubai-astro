@@ -144,7 +144,10 @@ const navLinks = (siteConfig.headerNavLinks || [])
             const isMenuExpanded = menuToggleBtn.getAttribute('aria-expanded') === 'true';
             menuToggleBtn.classList.toggle('is-active');
             menuToggleBtn.setAttribute('aria-expanded', isMenuExpanded ? 'false' : 'true');
-            menuToggleBtn.setAttribute('aria-label', isMenuExpanded ? 'Open Menu' : 'Close Menu');
+            const [openLabel, closeLabel] = document.documentElement.lang === 'en'
+                ? ['Open menu', 'Close menu']
+                : ['Открыть меню', 'Закрыть меню'];
+            menuToggleBtn.setAttribute('aria-label', isMenuExpanded ? openLabel : closeLabel);
             menu?.classList.toggle('is-visible');
         });
     }
