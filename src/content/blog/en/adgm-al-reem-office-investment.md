@@ -390,66 +390,20 @@ I work with private investors and family offices evaluating commercial real esta
 
 Personal market overview. Illustrative financial calculations. Not investment advice.
 
-## Sources
+<section aria-labelledby="sources" style="box-sizing:border-box;max-width:100%;margin:2rem 0 1rem;padding:clamp(.75rem,2.5vw,1.25rem);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:.5rem;background:color-mix(in srgb,currentColor 4%,transparent);font-size:clamp(.875rem,1.7vw,.9375rem);line-height:1.45;overflow-wrap:anywhere;">
+<h2 id="sources" style="font-size:1.125rem;line-height:1.35;margin:0 0 .75rem;">Sources</h2>
+<ol style="list-style:decimal outside;margin:0;padding-inline-start:1.25rem;line-height:inherit;">
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth">Abu Dhabi Global Market — Q3 2026 results</a></strong><span style="display:block;margin:0;line-height:inherit;">7 December 2026. Operational entities, financial services entities, professional population, fund managers, funds and AUM growth.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/">ADGM — Real Property Regulations and registration framework</a></strong><span style="display:block;margin:0;line-height:inherit;"><a href="https://en.adgm.thomsonreuters.com/">Regulatory framework and applicable real property registration requirements.</a></span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.cushwake.ae/en/marketbeats/marketbeat-office-q3-2026-abu-dhabi-uae">Cushman &amp; Wakefield Core — Abu Dhabi Office MarketBeat, Q3 2026</a></strong><span style="display:block;margin:0;line-height:inherit;">Office occupancy and market conditions.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://ispaceproperties.ae/wp-content/uploads/2026/11/iSpace-Report-Q3-2026.pdf">iSpace — Q3 2026 Market Report</a></strong><span style="display:block;margin:0;line-height:inherit;">Secondary reproduction of detailed office market inventory, vacancy, construction pipeline and rental indicators attributed to Cushman &amp; Wakefield Core.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027">Mubadala and Aldar — Al Maryah Island expansion</a></strong><span style="display:block;margin:0;line-height:inherit;">7 December 2026. AED 60 billion-plus expansion programme, Phase 1 office development and One Maryah Place.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/media/announcements/modon-announces-almarkaz-adgm">Modon / ADGM — AlMarkaz ADGM</a></strong><span style="display:block;margin:0;line-height:inherit;">December 2026. Masterplan and L’IMAD Towers office development.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf">Central Bank of the UAE — Base Rate decision</a></strong><span style="display:block;margin:0;line-height:inherit;">December 2026. Base Rate of 4.15%, effective 10 December 2026.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://mof.gov.ae/en/news/ministry-of-finance-issues-first-aed-denominated-digital-sovereign-treasury-bonds/">UAE Ministry of Finance — AED-denominated sovereign treasury instruments</a></strong><span style="display:block;margin:0;line-height:inherit;">November 2026. Treasury bond and sukuk issuance yields and maturities.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://tax.gov.ae/DownloadOpenTextFile?fileUrl=en/VAT_VAT_Guides/Real_Estate_Guide/Real_Estate_Guide_VATGRE1_EN_19_04_2021_EN.pdf">UAE Federal Tax Authority — VAT Real Estate Guide</a></strong><span style="display:block;margin:0;line-height:inherit;">Commercial property VAT treatment and input-tax recovery principles.</span></li>
+<li style="margin:0;padding:0;"><strong>Acquisition modelling</strong><span style="display:block;margin:0;line-height:inherit;">Illustrative acquisition scenario informed by publicly advertised Al Reem commercial property asking levels observed in December 2026. Rental assumptions, vacancy periods and operating expense sensitivities are author calculations. They do not represent verified contracted income or a building-specific operating budget.</span></li>
+</ol>
+</section>
 
-**1. Abu Dhabi Global Market — Q3 2026 results**
-
-7 December 2026. Operational entities, financial services entities, professional population, fund managers, funds and AUM growth.
-
-<https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth>
-
-**2. ADGM — Real Property Regulations and registration framework**
-
-Regulatory framework and applicable real property registration requirements.
-
-<https://www.adgm.com/>
-
-<https://en.adgm.thomsonreuters.com/>
-
-**3. Cushman & Wakefield Core — Abu Dhabi Office MarketBeat, Q3 2026**
-
-Office occupancy and market conditions.
-
-<https://www.cushwake.ae/en/marketbeats/marketbeat-office-q3-2026-abu-dhabi-uae>
-
-**4. iSpace — Q3 2026 Market Report**
-
-Secondary reproduction of detailed office market inventory, vacancy, construction pipeline and rental indicators attributed to Cushman & Wakefield Core.
-
-<https://ispaceproperties.ae/wp-content/uploads/2026/11/iSpace-Report-Q3-2026.pdf>
-
-**5. Mubadala and Aldar — Al Maryah Island expansion**
-
-7 December 2026. AED 60 billion-plus expansion programme, Phase 1 office development and One Maryah Place.
-
-<https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027>
-
-**6. Modon / ADGM — AlMarkaz ADGM**
-
-December 2026. Masterplan and L’IMAD Towers office development.
-
-<https://www.adgm.com/media/announcements/modon-announces-almarkaz-adgm>
-
-**7. Central Bank of the UAE — Base Rate decision**
-
-December 2026. Base Rate of 4.15%, effective 10 December 2026.
-
-<https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf>
-
-**8. UAE Ministry of Finance — AED-denominated sovereign treasury instruments**
-
-November 2026. Treasury bond and sukuk issuance yields and maturities.
-
-<https://mof.gov.ae/en/news/ministry-of-finance-issues-first-aed-denominated-digital-sovereign-treasury-bonds/>
-
-**9. UAE Federal Tax Authority — VAT Real Estate Guide**
-
-Commercial property VAT treatment and input-tax recovery principles.
-
-<https://tax.gov.ae/DownloadOpenTextFile?fileUrl=en/VAT_VAT_Guides/Real_Estate_Guide/Real_Estate_Guide_VATGRE1_EN_19_04_2021_EN.pdf>
-
-**10. Acquisition modelling**
-
-Illustrative acquisition scenario informed by publicly advertised Al Reem commercial property asking levels observed in December 2026. Rental assumptions, vacancy periods and operating expense sensitivities are author calculations. They do not represent verified contracted income or a building-specific operating budget.
-
-Advertiser Permit: 5798161
+Permit: 5798161

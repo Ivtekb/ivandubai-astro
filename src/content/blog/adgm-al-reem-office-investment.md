@@ -380,66 +380,20 @@ AlMarkaz ADGM компании Modon — многофункциональный 
 
 Авторский обзор рынка. Финансовые расчёты носят иллюстративный характер. Материал не является инвестиционной рекомендацией.
 
-## Источники
+<section aria-labelledby="источники" style="box-sizing:border-box;max-width:100%;margin:2rem 0 1rem;padding:clamp(.75rem,2.5vw,1.25rem);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:.5rem;background:color-mix(in srgb,currentColor 4%,transparent);font-size:clamp(.875rem,1.7vw,.9375rem);line-height:1.45;overflow-wrap:anywhere;">
+<h2 id="источники" style="font-size:1.125rem;line-height:1.35;margin:0 0 .75rem;">Источники</h2>
+<ol style="list-style:decimal outside;margin:0;padding-inline-start:1.25rem;line-height:inherit;">
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth">Abu Dhabi Global Market — результаты за III квартал 2026 года</a></strong><span style="display:block;margin:0;line-height:inherit;">7 декабря 2026 года. Действующие организации, финансовые компании, специалисты, управляющие, фонды и рост активов под управлением.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/">ADGM — регулирование и регистрация недвижимости</a></strong><span style="display:block;margin:0;line-height:inherit;"><a href="https://en.adgm.thomsonreuters.com/">Правила владения недвижимостью и применимые регистрационные требования.</a></span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.cushwake.ae/en/marketbeats/marketbeat-office-q3-2026-abu-dhabi-uae">Cushman &amp; Wakefield Core — Abu Dhabi Office MarketBeat, III квартал 2026 года</a></strong><span style="display:block;margin:0;line-height:inherit;">Заполняемость офисов и рыночные условия.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://ispaceproperties.ae/wp-content/uploads/2026/11/iSpace-Report-Q3-2026.pdf">iSpace — рыночный отчёт за III квартал 2026 года</a></strong><span style="display:block;margin:0;line-height:inherit;">Детализированные данные офисного фонда, свободных площадей, строительства и арендных ориентиров с указанием Cushman &amp; Wakefield Core.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027">Mubadala и Aldar — расширение острова Аль-Марья</a></strong><span style="display:block;margin:0;line-height:inherit;">7 декабря 2026 года. Программа развития стоимостью более 60 млрд дирхамов, офисное строительство первого этапа и One Maryah Place.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.adgm.com/media/announcements/modon-announces-almarkaz-adgm">Modon / ADGM — AlMarkaz ADGM</a></strong><span style="display:block;margin:0;line-height:inherit;">Декабрь 2026 года. Мастер-план и офисный проект L’IMAD Towers.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf">Центральный банк ОАЭ — решение по базовой ставке</a></strong><span style="display:block;margin:0;line-height:inherit;">Декабрь 2026 года. Базовая ставка 4,15% с 10 декабря 2026 года.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://mof.gov.ae/en/news/ministry-of-finance-issues-first-aed-denominated-digital-sovereign-treasury-bonds/">Министерство финансов ОАЭ — государственные долговые инструменты в дирхамах</a></strong><span style="display:block;margin:0;line-height:inherit;">Ноябрь 2026 года. Доходности и сроки погашения выпусков облигаций и сукук.</span></li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://tax.gov.ae/DownloadOpenTextFile?fileUrl=en/VAT_VAT_Guides/Real_Estate_Guide/Real_Estate_Guide_VATGRE1_EN_19_04_2021_EN.pdf">Федеральное налоговое управление ОАЭ — руководство по НДС в сфере недвижимости</a></strong><span style="display:block;margin:0;line-height:inherit;">Налогообложение коммерческой недвижимости и принципы возмещения входного НДС.</span></li>
+<li style="margin:0;padding:0;"><strong>Моделирование приобретения</strong><span style="display:block;margin:0;line-height:inherit;">Иллюстративный инвестиционный пример учитывает публично заявленные цены и арендные ориентиры коммерческой недвижимости Аль-Рим, наблюдавшиеся в декабре 2026 года. Арендные допущения, периоды простоя и чувствительность к операционным расходам — авторские расчёты. Они не представляют собой подтверждённый договорный доход или бюджет конкретного здания.</span></li>
+</ol>
+</section>
 
-**1. Abu Dhabi Global Market — результаты за III квартал 2026 года**
-
-7 декабря 2026 года. Действующие организации, финансовые компании, специалисты, управляющие, фонды и рост активов под управлением.
-
-<https://www.adgm.com/media/announcements/adgm-extends-its-lead-as-the-regions-largest-international-financial-centre-by-active-licences-with-strong-q3-2026-growth>
-
-**2. ADGM — регулирование и регистрация недвижимости**
-
-Правила владения недвижимостью и применимые регистрационные требования.
-
-<https://www.adgm.com/>
-
-<https://en.adgm.thomsonreuters.com/>
-
-**3. Cushman & Wakefield Core — Abu Dhabi Office MarketBeat, III квартал 2026 года**
-
-Заполняемость офисов и рыночные условия.
-
-<https://www.cushwake.ae/en/marketbeats/marketbeat-office-q3-2026-abu-dhabi-uae>
-
-**4. iSpace — рыночный отчёт за III квартал 2026 года**
-
-Детализированные данные офисного фонда, свободных площадей, строительства и арендных ориентиров с указанием Cushman & Wakefield Core.
-
-<https://ispaceproperties.ae/wp-content/uploads/2026/11/iSpace-Report-Q3-2026.pdf>
-
-**5. Mubadala и Aldar — расширение острова Аль-Марья**
-
-7 декабря 2026 года. Программа развития стоимостью более 60 млрд дирхамов, офисное строительство первого этапа и One Maryah Place.
-
-<https://www.mubadala.com/en/news/mubadala-and-aldar-to-commence-aed-60-billion-mixed-use-expansion-of-al-maryah-island-in-2027>
-
-**6. Modon / ADGM — AlMarkaz ADGM**
-
-Декабрь 2026 года. Мастер-план и офисный проект L’IMAD Towers.
-
-<https://www.adgm.com/media/announcements/modon-announces-almarkaz-adgm>
-
-**7. Центральный банк ОАЭ — решение по базовой ставке**
-
-Декабрь 2026 года. Базовая ставка 4,15% с 10 декабря 2026 года.
-
-<https://centralbank.ae/media/nkrfmpuc/cbuae-raises-the-base-rate-by-25-basis-points-en.pdf>
-
-**8. Министерство финансов ОАЭ — государственные долговые инструменты в дирхамах**
-
-Ноябрь 2026 года. Доходности и сроки погашения выпусков облигаций и сукук.
-
-<https://mof.gov.ae/en/news/ministry-of-finance-issues-first-aed-denominated-digital-sovereign-treasury-bonds/>
-
-**9. Федеральное налоговое управление ОАЭ — руководство по НДС в сфере недвижимости**
-
-Налогообложение коммерческой недвижимости и принципы возмещения входного НДС.
-
-<https://tax.gov.ae/DownloadOpenTextFile?fileUrl=en/VAT_VAT_Guides/Real_Estate_Guide/Real_Estate_Guide_VATGRE1_EN_19_04_2021_EN.pdf>
-
-**10. Моделирование приобретения**
-
-Иллюстративный инвестиционный пример учитывает публично заявленные цены и арендные ориентиры коммерческой недвижимости Аль-Рим, наблюдавшиеся в декабре 2026 года. Арендные допущения, периоды простоя и чувствительность к операционным расходам — авторские расчёты. Они не представляют собой подтверждённый договорный доход или бюджет конкретного здания.
-
-Advertiser Permit: 5798161
+Permit: 5798161
