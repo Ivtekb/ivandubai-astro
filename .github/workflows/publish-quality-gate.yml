@@ -41,7 +41,10 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          node scripts/verify-content-release.mjs \
+          # The release validator is trusted base code, not executable candidate code.
+          # Candidate regression tests above still exercise proposed gate changes.
+          git show "$BASE_SHA:scripts/verify-content-release.mjs" > "$RUNNER_TEMP/trusted-verify-content-release.mjs"
+          node "$RUNNER_TEMP/trusted-verify-content-release.mjs" \
             --base-sha "$BASE_SHA" \
             --base-dir "$RUNNER_TEMP/site-baseline/dist" \
             --current-dir dist
