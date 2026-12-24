@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "approval": {
+    "id": "Sentinel_ed3d79793b7881919a65101903995962",
+    "files": [
+      {
+        "path": "src/content/blog/adgm-al-reem-office-investment.md",
+        "beforeBlob": "587a7a97a9e3d88c838ef49dda5ce6eb0c3e62ec",
+        "afterBlob": "e333fe42ce55e7c0684890ea38584338a742ba46"
+      },
+      {
+        "path": "src/content/blog/en/adgm-al-reem-office-investment.md",
+        "beforeBlob": "98e53fadf2cb0eaf1213ec978c7642a256e88021",
+        "afterBlob": "abbe406f0152a6d32087a70f2ed11db250c78c05"
+      }
+    ],
+    "outputs": [
+      "blog/adgm-al-reem-office-investment/index.html",
+      "en/blog/adgm-al-reem-office-investment/index.html"
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, chmodSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { DEFAULT_PRODUCTION_VERIFY_TIMEOUT_MS, guardedMergeArgs, productionVerifyTimeout } from './release-control.mjs';
@@ -115,6 +115,90 @@ try {
   write(join(badRepo,'scripts/unrelated.mjs'),'export {};');git(['add','.'],badRepo);git(['commit','-qm','mixed scope'],badRepo);
   expectFailure(()=>runGate(badRepo,badBase,baseDir,contentDir),/unrelated source changes/);
 
+  // Owner-approved published edits: only a trusted-base approval with exact full
+  // before/after blob hashes, M-only source set and unchanged output cardinality.
+  const approvedPaths=['src/content/blog/approved-pair.md','src/content/blog/en/approved-pair.md'];
+  const approvedOutputs=['blog/approved-pair/index.html','en/blog/approved-pair/index.html'];
+  const manifestPath='release/owner-approved-edits.json';
+  const before=['---\ntitle: RU approved\n---\n','---\ntitle: EN approved\n---\n'];
+  const after=['---\ntitle: RU corrected\n---\n','---\ntitle: EN corrected\n---\n'];
+  const hash=(repo,content)=>execFileSync('git',['hash-object','--stdin'],{cwd:repo,input:content,encoding:'utf8'}).trim();
+  function correctionFixture({manifest=true,mutateApproval=()=>{}}={}) {
+    const repo=mkdtempSync(join(tmp,'correction-'));
+    git(['init','-q'],repo);git(['config','user.email','test@example.invalid'],repo);
+    git(['config','user.name','Fixture'],repo);
+    approvedPaths.forEach((p,i)=>write(join(repo,p),before[i]));
+    write(join(repo,'src/content/blog/unrelated.md'),'unchanged published');
+    write(join(repo,'scripts/verify-content-release.mjs'),'// trusted gate fixture\n');
+    write(join(repo,'.github/workflows/publish-quality-gate.yml'),'name: trusted\n');
+    const approval={version:1,approval:{
+      id:'Sentinel_'+'a'.repeat(32),
+      files:approvedPaths.map((path,i)=>({path,beforeBlob:hash(repo,before[i]),afterBlob:hash(repo,after[i])})),
+      outputs:[...approvedOutputs]
+    }};
+    mutateApproval(approval);
+    const manifestText=JSON.stringify(approval,null,2);
+    if(manifest)write(join(repo,manifestPath),manifestText);
+    git(['add','.'],repo);git(['commit','-qm','trusted baseline'],repo);
+    const base=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();
+    const baseDir=mkdtempSync(join(tmp,'correction-base-')),candidateDir=mkdtempSync(join(tmp,'correction-out-'));
+    for(const [i,path] of approvedOutputs.entries()){
+      write(join(baseDir,path),'<html>before '+i+'</html>');
+      write(join(candidateDir,path),'<html>after '+i+'</html>');
+    }
+    write(join(baseDir,'index.html'),'unchanged');write(join(candidateDir,'index.html'),'unchanged');
+    return {repo,base,baseDir,candidateDir,manifestText};
+  }
+  function commitCorrection(f,mutate=()=>{}) {
+    approvedPaths.forEach((p,i)=>write(join(f.repo,p),after[i]));
+    mutate(f);
+    git(['add','-A'],f.repo);git(['commit','-qm','candidate correction'],f.repo);
+    return ()=>runGate(f.repo,f.base,f.baseDir,f.candidateDir);
+  }
+  function correctionFailure(name,pattern,mutate,options) {
+    const fixture=correctionFixture(options);
+    expectFailure(commitCorrection(fixture,mutate),pattern);
+    console.log('APPROVED EDIT NEGATIVE PASS: '+name);
+  }
+  const good=correctionFixture();
+  const corrected=commitCorrection(good)();
+  assert.match(corrected,/QA PASS baseline=3 candidate=3 new_pages=0 changed_outputs=2/);
+  assert.match(corrected,/APPROVED PROTECTED EDIT Sentinel_[a-f0-9]{32}/);
+  assert.match(corrected,/TECHNICAL PR — Claude review required/);
+  console.log('APPROVED EDIT POSITIVE PASS: exact trusted base, two M blobs, two HTML outputs');
+  correctionFailure('candidate blob mismatch',/After blob mismatch/,f=>write(join(f.repo,approvedPaths[0]),'different candidate'));
+  correctionFailure('before blob mismatch / consumed approval',/Before blob mismatch/,()=>{},
+    {mutateApproval:m=>{m.approval.files[0].beforeBlob='c'.repeat(40);}});
+  correctionFailure('short blob SHA',/Invalid approved file or Git blob SHA/,()=>{},
+    {mutateApproval:m=>{m.approval.files[0].beforeBlob='abc123';}});
+  correctionFailure('extra source',/Source diff must match approved M-only paths exactly/,f=>write(join(f.repo,'src/content/blog/unrelated.md'),'changed'));
+  correctionFailure('extra added source',/Source diff must match approved M-only paths exactly/,f=>write(join(f.repo,'scripts/extra.mjs'),'export {};'));
+  correctionFailure('extra output',/Output diff must match approved existing HTML paths exactly/,f=>write(join(f.candidateDir,'index.html'),'changed'));
+  correctionFailure('missing output change',/Output diff must match approved existing HTML paths exactly/,f=>write(join(f.candidateDir,approvedOutputs[0]),'<html>before 0</html>'));
+  correctionFailure('deleted output',/Output diff must match approved existing HTML paths exactly/,f=>rmSync(join(f.candidateDir,approvedOutputs[0])));
+  correctionFailure('deleted source D',/Source diff must match approved M-only paths exactly/,f=>rmSync(join(f.repo,approvedPaths[0])));
+  correctionFailure('source type change',/Source diff must match approved M-only paths exactly/,f=>{rmSync(join(f.repo,approvedPaths[0]));symlinkSync('unrelated.md',join(f.repo,approvedPaths[0]));});
+  correctionFailure('source executable mode change',/Expected regular 100644 Git blob/,f=>chmodSync(join(f.repo,approvedPaths[0]),0o755));
+  correctionFailure('partial source set',/Source diff must match approved M-only paths exactly/,f=>write(join(f.repo,approvedPaths[0]),before[0]));
+  correctionFailure('candidate-only manifest / self-authorization',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,manifestPath),f.manifestText),{manifest:false});
+  correctionFailure('manifest and content mixed',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,manifestPath),f.manifestText+'\n'));
+  correctionFailure('gate and content mixed',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,'scripts/verify-content-release.mjs'),'export {};'));
+  correctionFailure('workflow and content mixed',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,'.github/workflows/publish-quality-gate.yml'),'name: altered'));
+  correctionFailure('no approved manifest',/Expected regular 100644 Git blob: release\/owner-approved-edits.json/,()=>{},{manifest:false});
+  correctionFailure('invalid declared output set',/Invalid approved output set/,()=>{},
+    {mutateApproval:m=>{m.approval.outputs[0]='index.html';}});
+  correctionFailure('duplicate approved source',/Approval must bind one exact RU\/EN Blog pair/,()=>{},
+    {mutateApproval:m=>{m.approval.files[1]={...m.approval.files[0]};}});
+  correctionFailure('duplicate approval output',/Invalid approved output set/,()=>{},
+    {mutateApproval:m=>{m.approval.outputs[1]=m.approval.outputs[0];}});
+  // Re-use the actual successfully applied fixture as the next trusted base:
+  // a later edit/reversion no longer matches the old before blob.
+  good.base=execFileSync('git',['rev-parse','HEAD'],{cwd:good.repo,encoding:'utf8'}).trim();
+  approvedPaths.forEach((p,i)=>write(join(good.repo,p),before[i]));
+  git(['add','-A'],good.repo);git(['commit','-qm','attempt to reuse consumed approval'],good.repo);
+  expectFailure(()=>runGate(good.repo,good.base,good.baseDir,good.candidateDir),/Before blob mismatch/);
+  console.log('APPROVED EDIT NEGATIVE PASS: actual post-application base replay');
+  
   const parityDir=join(tmp,'parity');mkdirSync(join(parityDir,'dist'),{recursive:true});
   write(join(parityDir,'dist/index.html'),'production-ready');
   const preload=join(parityDir,'mock-vercel.mjs');
@@ -124,5 +208,5 @@ try {
   });
   assert.match(waiting,/Waiting for exact Vercel deployment: 1 files not yet identical/);
   assert.match(waiting,/PRODUCTION PASS 1\/1 files byte-identical; attempts=2/);
-  console.log('RELEASE CONTROL TESTS PASS: protected files in both modes; allowed new content+image; timeout fallback; SHA race guard; parity wait.');
+  console.log('RELEASE CONTROL TESTS PASS: protected files in both modes; exact trusted-base edit, negative scope and replay tests; allowed new content+image; timeout fallback; SHA race guard; parity wait.');
 } finally { rmSync(tmp,{recursive:true,force:true}); }

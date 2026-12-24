@@ -107,11 +107,76 @@ function checkPage(file) {
     err('Missing RSS URL: '+route);
   return {file,route,image};
 }
+// Published corrections are exceptional: the approval is read from the trusted
+// base Git tree, never the candidate filesystem. A changed before blob consumes
+// the authorization; a subsequent correction needs a separately reviewed entry.
+const manifestPath='release/owner-approved-edits.json';
+const gitText=(args)=>execFileSync('git',args,{encoding:'utf8',stdio:['ignore','pipe','pipe']});
+const fullSha=(v)=>typeof v==='string'&&/^[a-f0-9]{40}$/.test(v);
+const keysAre=(obj,keys)=>obj!==null&&typeof obj==='object'&&!Array.isArray(obj)&&
+  Object.keys(obj).sort().join('\0')===[...keys].sort().join('\0');
+const exactSet=(a,b)=>a.length===b.length&&new Set(a).size===a.length&&
+  new Set(b).size===b.length&&a.every(x=>b.includes(x));
+const isGovernance=(p)=>p===manifestPath||p.startsWith('.github/workflows/')||
+  /^scripts\/(?:verify-content-release|test-release-controls|release-control|publish-release|verify-live-parity|verify-blog-after-article)\.mjs$/.test(p);
+const isContent=(p)=>p.startsWith('src/content/')||p.startsWith('public/');
+function treeBlob(commit,path) {
+  const value=gitText(['ls-tree','-z','--full-tree',commit,'--',path]);
+  const m=value.match(/^100644 blob ([a-f0-9]{40})\t([^\0]+)\0$/);
+  if(!m||m[2]!==path)throw new Error('Expected regular 100644 Git blob: '+path+' @ '+commit);
+  return m[1];
+}
+function sourceDiff() {
+  const raw=gitText(['diff','--name-status','--no-renames','-z',baseSha,'HEAD']);
+  if(!raw)return [];
+  const parts=raw.split('\0');
+  if(parts.pop()!==''||parts.length%2)throw new Error('Malformed source diff');
+  const rows=[];
+  for(let i=0;i<parts.length;i+=2) {
+    if(!/^[ADMTUXB]$/.test(parts[i])||!parts[i+1])throw new Error('Unsupported source diff status');
+    rows.push({status:parts[i],path:parts[i+1]});
+  }
+  return rows;
+}
+function approvedProtectedEdit(diff,changes,baseline,candidate) {
+  // Strict shape: exactly one approval and two regular Markdown files forming
+  // the RU/EN pair. No broad path allowlist, globs, status exemptions or reuse
+  // against different source bytes.
+  const manifestBlob=treeBlob(baseSha,manifestPath);
+  const manifest=JSON.parse(gitText(['cat-file','blob',manifestBlob]));
+  if(!keysAre(manifest,['version','approval'])||manifest.version!==1)
+    throw new Error('Invalid trusted base manifest');
+  const a=manifest.approval;
+  if(!keysAre(a,['id','files','outputs'])||typeof a.id!=='string'||!/^Sentinel_[0-9a-f]{32}$/.test(a.id)||
+     !Array.isArray(a.files)||a.files.length!==2||!Array.isArray(a.outputs)||a.outputs.length!==2)
+    throw new Error('Invalid trusted base approval');
+  for(const f of a.files) {
+    if(!keysAre(f,['path','beforeBlob','afterBlob'])||typeof f.path!=='string'||
+       !/^src\/content\/blog\/(?:en\/)?[a-z0-9-]+\.md$/.test(f.path)||
+       !fullSha(f.beforeBlob)||!fullSha(f.afterBlob)||f.beforeBlob===f.afterBlob)
+      throw new Error('Invalid approved file or Git blob SHA');
+  }
+  const paths=a.files.map(f=>f.path);
+  const ru=paths.find(p=>/^src\/content\/blog\/[a-z0-9-]+\.md$/.test(p));
+  if(!ru||!exactSet(paths,[ru,ru.replace('src/content/blog/','src/content/blog/en/')]))
+    throw new Error('Approval must bind one exact RU/EN Blog pair');
+  const slug=ru.slice('src/content/blog/'.length,-3);
+  const expectedOutputs=['blog/'+slug+'/index.html','en/blog/'+slug+'/index.html'];
+  if(!exactSet(a.outputs,expectedOutputs))throw new Error('Invalid approved output set');
+  if(!diff.every(x=>x.status==='M')||!exactSet(diff.map(x=>x.path),paths))
+    throw new Error('Source diff must match approved M-only paths exactly');
+  for(const f of a.files) {
+    if(treeBlob(baseSha,f.path)!==f.beforeBlob)throw new Error('Before blob mismatch: '+f.path);
+    if(treeBlob('HEAD',f.path)!==f.afterBlob)throw new Error('After blob mismatch: '+f.path);
+  }
+  if(!exactSet(changes,a.outputs)||!a.outputs.every(p=>baseline.has(p)&&candidate.has(p)))
+    throw new Error('Output diff must match approved existing HTML paths exactly');
+  return a.id;
+}
 try {
-  const diff=execFileSync('git',['diff','--name-status','--no-renames',baseSha,'HEAD'],{encoding:'utf8'});
+  const diff=sourceDiff();
   const added=[],assets=[],unrelated=[],protectedChanged=[];
-  for(const line of diff.trim().split('\n').filter(Boolean)){
-    const [status,file]=line.split('\t');
+  for(const {status,path:file} of diff){
     if(/^src\/content\/(blog|cases)\//.test(file)){
       if(status==='A')added.push(file);
       else protectedChanged.push(file);
@@ -127,7 +192,17 @@ try {
   ).sort();
   const pages=added.map(checkPage).filter(Boolean);
   const technical=!added.length;
-  if(protectedChanged.length)err('Protected published file changed — explicit Owner approval required: '+protectedChanged.join(', '));
+  const mixedGovernance=diff.some(x=>isGovernance(x.path))&&diff.some(x=>isContent(x.path));
+  if(mixedGovernance)err('Governance and content changes must be separate PRs');
+  let approvedEdit=null;
+  if(protectedChanged.length) {
+    try {
+      if(mixedGovernance)throw new Error('Candidate governance changes cannot self-authorize content');
+      approvedEdit=approvedProtectedEdit(diff,changes,b,c);
+    } catch(e) {
+      err('Protected published file changed — explicit Owner approval required: '+protectedChanged.join(', ')+'; '+e.message);
+    }
+  }
   if(!technical&&unrelated.length)err('Content PR contains unrelated source changes: '+unrelated.join(', '));
   if(added.length){
     const allowed=(p)=>p==='index.html'||p==='en/index.html'||p==='rss.xml'||
@@ -137,13 +212,14 @@ try {
     for(const p of pages)if(!changes.includes(p.route+'index.html'))err('New page missing in output diff: '+p.route);
   }
   console.log('SOURCE_DIFF_BEGIN');
-  for(const line of diff.trim().split('\n').filter(Boolean))console.log('SOURCE '+line);
+  for(const {status,path} of diff)console.log('SOURCE '+status+'\t'+path);
   console.log('SOURCE_DIFF_END');
   console.log('OUTPUT_DIFF_BEGIN');
   for(const changed of changes)console.log('OUTPUT '+changed);
   console.log('OUTPUT_DIFF_END');
   console.log('QA '+(issues.length?'FAIL':'PASS')+' baseline='+b.size+
     ' candidate='+c.size+' new_pages='+added.length+' changed_outputs='+changes.length);
+  if(approvedEdit&&!issues.length)console.log('APPROVED PROTECTED EDIT '+approvedEdit+' — exact trusted-base blobs and outputs verified');
   if(technical&&!issues.length)console.log('TECHNICAL PR — Claude review required');
   for(const page of pages)console.log('PAGE '+JSON.stringify(page));
 }catch(e){err(String(e.message||e));}
