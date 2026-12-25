@@ -12,13 +12,15 @@ seo:
   title: "Новый закон об аренде в Дубае 2027: выселение и Ejari"
   description: "Что меняют законы Дубая №25 и №31 от 2026 года: сроки выселения, регистрация Ejari, продление аренды, продажа недвижимости и арендные споры."
   image:
-    src: '/dubai-tenancy-law-2027.jpg'
-    alt: "Интерьер меблированной квартиры с панорамными окнами и видом на воду."
-    width: 2880
-    height: 3840
+    src: '/dubai-tenancy-law-2027-landscape.jpg'
+    alt: "Чёрно-белая фотография интерьера меблированной квартиры с панорамными окнами и видом на воду."
+    width: 1200
+    height: 800
   pageType: 'article'
 ---
-![Интерьер меблированной квартиры с панорамными окнами и видом на воду.](/dubai-tenancy-law-2027.jpg)
+<picture>
+  <img src="/dubai-tenancy-law-2027-landscape.jpg" alt="Чёрно-белая фотография интерьера меблированной квартиры с панорамными окнами и видом на воду." width="1200" height="800" loading="eager" decoding="async">
+</picture>
 
 При подборе недвижимости на вторичном рынке Дубая один из первых вопросов, который я выясняю, — свободна ли квартира или в ней проживает арендатор. Для покупателя, планирующего сдавать недвижимость, действующий договор аренды может быть преимуществом. Для человека, приобретающего квартиру для собственного проживания, условия этого договора способны определять сроки сделки, переезда и даже выбор самого объекта.
 
@@ -169,13 +171,16 @@ seo:
 
 [Изучить возможности сопровождения недвижимости](https://www.ivandubai.xyz/services/#property-supervision).
 
-## Источники
-
-- [WAM — официальное сообщение от 25 декабря 2026 года](https://www.wam.ae/en/article/c3xhb3c-mohammed-bin-rashid-issues-two-laws-rental).
-- [Gulf News — обзор новых законов об аренде](https://gulfnews.com/uae/government/sheikh-mohammed-issues-new-laws-governing-dubai-rental-disputes-landlord-tenant-relations-1.500795995).
-- [Dubai Legislation Portal](https://dlp.dubai.gov.ae/).
-- [Dubai Land Department](https://dubailand.gov.ae/).
-- [Rental Disputes Center](https://rdc.gov.ae/).
+<section aria-labelledby="источники" style="box-sizing:border-box;max-width:100%;margin:2rem 0 1rem;padding:clamp(.75rem,2.5vw,1.25rem);border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:.5rem;background:color-mix(in srgb,currentColor 4%,transparent);font-size:clamp(.875rem,1.7vw,.9375rem);line-height:1.45;overflow-wrap:anywhere;">
+<h2 id="источники" style="font-size:1.125rem;line-height:1.35;margin:0 0 .75rem;">Источники</h2>
+<ol style="list-style:decimal outside;margin:0;padding-inline-start:1.25rem;line-height:inherit;">
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://www.wam.ae/en/article/c3xhb3c-mohammed-bin-rashid-issues-two-laws-rental">WAM — официальное сообщение от 25 декабря 2026 года</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://gulfnews.com/uae/government/sheikh-mohammed-issues-new-laws-governing-dubai-rental-disputes-landlord-tenant-relations-1.500795995">Gulf News — обзор новых законов об аренде</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dlp.dubai.gov.ae/">Dubai Legislation Portal</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dubailand.gov.ae/">Dubai Land Department</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://rdc.gov.ae/">Rental Disputes Center</a></strong>.</li>
+</ol>
+</section>
 
 Дата последней проверки законодательства и официальных источников: 25 декабря 2026 года.
 
