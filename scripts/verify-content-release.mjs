@@ -150,7 +150,7 @@ function approvedProtectedEdit(diff,changes,baseline,candidate) {
   const single=manifest.version===2;
   const count=single?1:2;
   const idPattern=single?/^OwnerGO_[0-9]{8}_PR[1-9][0-9]*$/:/^Sentinel_[0-9a-f]{32}$/;
-  if(!keysAre(a,['id','files','outputs'])||typeof a.id!=='string'||!idPattern.test(a.id)||
+  if(!keysAre(a,single?['id','files','outputs','requiredAssets']:['id','files','outputs'])||typeof a.id!=='string'||!idPattern.test(a.id)||
      !Array.isArray(a.files)||a.files.length!==count||!Array.isArray(a.outputs)||a.outputs.length!==count)
     throw new Error('Invalid trusted base approval');
   for(const f of a.files) {
@@ -176,6 +176,17 @@ function approvedProtectedEdit(diff,changes,baseline,candidate) {
   }
   if(!exactSet(changes,a.outputs)||!a.outputs.every(p=>baseline.has(p)&&candidate.has(p)))
     throw new Error('Output diff must match approved existing HTML paths exactly');
+  if(single) {
+    if(!Array.isArray(a.requiredAssets)||a.requiredAssets.length!==1)throw new Error('Invalid required asset list');
+    const asset=a.requiredAssets[0];
+    if(!keysAre(asset,['path','blob'])||typeof asset.path!=='string'||
+       !/^public\/[a-zA-Z0-9_.-]+\.(jpg|jpeg|png|webp|avif)$/i.test(asset.path)||!fullSha(asset.blob))
+      throw new Error('Invalid required asset');
+    if(treeBlob(baseSha,asset.path)!==asset.blob||treeBlob('HEAD',asset.path)!==asset.blob)
+      throw new Error('Required asset blob mismatch');
+    const page=checkPage(ru);
+    if(!page||'public'+page.image!==asset.path)throw new Error('Approved hero must match required asset');
+  }
   return a.id;
 }
 try {
