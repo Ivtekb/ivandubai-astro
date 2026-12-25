@@ -11,6 +11,12 @@
     ],
     "outputs": [
       "blog/dubai-tenancy-law-2027/index.html"
+    ],
+    "requiredAssets": [
+      {
+        "path": "public/dubai-tenancy-law-2027-landscape.jpg",
+        "blob": "2442472593946ed0906ecd0e571cb4ff4b1fafdb"
+      }
     ]
   }
 }
