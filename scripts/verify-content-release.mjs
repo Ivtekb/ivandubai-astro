@@ -139,16 +139,19 @@ function sourceDiff() {
   return rows;
 }
 function approvedProtectedEdit(diff,changes,baseline,candidate) {
-  // Strict shape: exactly one approval and two regular Markdown files forming
-  // the RU/EN pair. No broad path allowlist, globs, status exemptions or reuse
-  // against different source bytes.
+  // Strict shape: exactly one approval. v1 preserves the exact RU/EN pair;
+  // v2 permits one exact RU article and its existing HTML only. No broad
+  // path allowlist, globs, status exemptions or reuse against different bytes.
   const manifestBlob=treeBlob(baseSha,manifestPath);
   const manifest=JSON.parse(gitText(['cat-file','blob',manifestBlob]));
-  if(!keysAre(manifest,['version','approval'])||manifest.version!==1)
+  if(!keysAre(manifest,['version','approval'])||![1,2].includes(manifest.version))
     throw new Error('Invalid trusted base manifest');
   const a=manifest.approval;
-  if(!keysAre(a,['id','files','outputs'])||typeof a.id!=='string'||!/^Sentinel_[0-9a-f]{32}$/.test(a.id)||
-     !Array.isArray(a.files)||a.files.length!==2||!Array.isArray(a.outputs)||a.outputs.length!==2)
+  const single=manifest.version===2;
+  const count=single?1:2;
+  const idPattern=single?/^OwnerGO_[0-9]{8}_PR[1-9][0-9]*$/:/^Sentinel_[0-9a-f]{32}$/;
+  if(!keysAre(a,['id','files','outputs'])||typeof a.id!=='string'||!idPattern.test(a.id)||
+     !Array.isArray(a.files)||a.files.length!==count||!Array.isArray(a.outputs)||a.outputs.length!==count)
     throw new Error('Invalid trusted base approval');
   for(const f of a.files) {
     if(!keysAre(f,['path','beforeBlob','afterBlob'])||typeof f.path!=='string'||
@@ -158,10 +161,12 @@ function approvedProtectedEdit(diff,changes,baseline,candidate) {
   }
   const paths=a.files.map(f=>f.path);
   const ru=paths.find(p=>/^src\/content\/blog\/[a-z0-9-]+\.md$/.test(p));
-  if(!ru||!exactSet(paths,[ru,ru.replace('src/content/blog/','src/content/blog/en/')]))
+  if(single) {
+    if(!ru||!exactSet(paths,[ru]))throw new Error('Approval must bind one exact RU Blog file');
+  } else if(!ru||!exactSet(paths,[ru,ru.replace('src/content/blog/','src/content/blog/en/')]))
     throw new Error('Approval must bind one exact RU/EN Blog pair');
   const slug=ru.slice('src/content/blog/'.length,-3);
-  const expectedOutputs=['blog/'+slug+'/index.html','en/blog/'+slug+'/index.html'];
+  const expectedOutputs=single?['blog/'+slug+'/index.html']:['blog/'+slug+'/index.html','en/blog/'+slug+'/index.html'];
   if(!exactSet(a.outputs,expectedOutputs))throw new Error('Invalid approved output set');
   if(!diff.every(x=>x.status==='M')||!exactSet(diff.map(x=>x.path),paths))
     throw new Error('Source diff must match approved M-only paths exactly');
