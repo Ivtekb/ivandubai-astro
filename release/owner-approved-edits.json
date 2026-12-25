@@ -1,22 +1,16 @@
 {
-  "version": 1,
+  "version": 2,
   "approval": {
-    "id": "Sentinel_ed3d79793b7881919a65101903995962",
+    "id": "OwnerGO_20261225_PR84",
     "files": [
       {
-        "path": "src/content/blog/adgm-al-reem-office-investment.md",
-        "beforeBlob": "587a7a97a9e3d88c838ef49dda5ce6eb0c3e62ec",
-        "afterBlob": "e333fe42ce55e7c0684890ea38584338a742ba46"
-      },
-      {
-        "path": "src/content/blog/en/adgm-al-reem-office-investment.md",
-        "beforeBlob": "98e53fadf2cb0eaf1213ec978c7642a256e88021",
-        "afterBlob": "abbe406f0152a6d32087a70f2ed11db250c78c05"
+        "path": "src/content/blog/dubai-tenancy-law-2027.md",
+        "beforeBlob": "75c406995125e4620aa127e901a2b47c0f7b9763",
+        "afterBlob": "0c4d73b094c8d3a335a617194ce526f2c2afddbd"
       }
     ],
     "outputs": [
-      "blog/adgm-al-reem-office-investment/index.html",
-      "en/blog/adgm-al-reem-office-investment/index.html"
+      "blog/dubai-tenancy-law-2027/index.html"
     ]
   }
 }
