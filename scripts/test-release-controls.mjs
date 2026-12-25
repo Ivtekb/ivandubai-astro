@@ -120,10 +120,10 @@ try {
   const approvedPaths=['src/content/blog/approved-pair.md','src/content/blog/en/approved-pair.md'];
   const approvedOutputs=['blog/approved-pair/index.html','en/blog/approved-pair/index.html'];
   const manifestPath='release/owner-approved-edits.json';
-  const before=['---\ntitle: RU approved\n---\n','---\ntitle: EN approved\n---\n'];
-  const after=['---\ntitle: RU corrected\n---\n','---\ntitle: EN corrected\n---\n'];
+  const before=["---\ntitle: RU approved\nimage:\n  src: '/hero.jpg'\n---\n",'---\ntitle: EN approved\n---\n'];
+  const after=["---\ntitle: RU corrected\nimage:\n  src: '/hero.jpg'\n---\n",'---\ntitle: EN corrected\n---\n'];
   const hash=(repo,content)=>execFileSync('git',['hash-object','--stdin'],{cwd:repo,input:content,encoding:'utf8'}).trim();
-  function correctionFixture({manifest=true,mutateApproval=()=>{}}={}) {
+  function correctionFixture({manifest=true,mutateApproval=()=>{},single=false}={}) {
     const repo=mkdtempSync(join(tmp,'correction-'));
     git(['init','-q'],repo);git(['config','user.email','test@example.invalid'],repo);
     git(['config','user.name','Fixture'],repo);
@@ -131,26 +131,41 @@ try {
     write(join(repo,'src/content/blog/unrelated.md'),'unchanged published');
     write(join(repo,'scripts/verify-content-release.mjs'),'// trusted gate fixture\n');
     write(join(repo,'.github/workflows/publish-quality-gate.yml'),'name: trusted\n');
-    const approval={version:1,approval:{
-      id:'Sentinel_'+'a'.repeat(32),
-      files:approvedPaths.map((path,i)=>({path,beforeBlob:hash(repo,before[i]),afterBlob:hash(repo,after[i])})),
-      outputs:[...approvedOutputs]
+    const paths=single?approvedPaths.slice(0,1):approvedPaths;
+    const outputs=single?approvedOutputs.slice(0,1):approvedOutputs;
+    const approval={version:single?2:1,approval:{
+      id:single?'OwnerGO_20261225_PR84':'Sentinel_'+'a'.repeat(32),
+      files:paths.map((path,i)=>({path,beforeBlob:hash(repo,before[i]),afterBlob:hash(repo,after[i])})),
+      outputs:[...outputs]
     }};
+    if(single){
+      write(join(repo,'public/hero.jpg'),'fixture hero');
+      approval.approval.requiredAssets=[{path:'public/hero.jpg',blob:hash(repo,'fixture hero')}];
+    }
     mutateApproval(approval);
     const manifestText=JSON.stringify(approval,null,2);
     if(manifest)write(join(repo,manifestPath),manifestText);
     git(['add','.'],repo);git(['commit','-qm','trusted baseline'],repo);
     const base=execFileSync('git',['rev-parse','HEAD'],{cwd:repo,encoding:'utf8'}).trim();
     const baseDir=mkdtempSync(join(tmp,'correction-base-')),candidateDir=mkdtempSync(join(tmp,'correction-out-'));
-    for(const [i,path] of approvedOutputs.entries()){
+    for(const [i,path] of outputs.entries()){
       write(join(baseDir,path),'<html>before '+i+'</html>');
       write(join(candidateDir,path),'<html>after '+i+'</html>');
     }
     write(join(baseDir,'index.html'),'unchanged');write(join(candidateDir,'index.html'),'unchanged');
-    return {repo,base,baseDir,candidateDir,manifestText};
+    if(single){
+      const url='https://www.ivandubai.xyz/blog/approved-pair/';
+      write(join(candidateDir,approvedOutputs[0]),`<html lang="ru"><head><title>Approved pair</title><meta name="description" content="Approved correction"><link rel="canonical" href="${url}"><meta property="og:image" content="/hero.jpg"><script type="application/ld+json">{"@graph":[{"@type":"Article","url":"${url}","datePublished":"2026-12-25","image":"https://www.ivandubai.xyz/hero.jpg","author":{"@id":"https://www.ivandubai.xyz/#person"}},{"@type":"Person"}]}</script></head><body><article><h1>Approved correction</h1><img src="/hero.jpg" alt="Approved hero"></article></body></html>`);
+      for(const dir of [baseDir,candidateDir]){
+        write(join(dir,'hero.jpg'),'fixture hero');
+        write(join(dir,'sitemap-0.xml'),url);
+        write(join(dir,'rss.xml'),url);
+      }
+    }
+    return {repo,base,baseDir,candidateDir,manifestText,paths};
   }
   function commitCorrection(f,mutate=()=>{}) {
-    approvedPaths.forEach((p,i)=>write(join(f.repo,p),after[i]));
+    f.paths.forEach((p,i)=>write(join(f.repo,p),after[i]));
     mutate(f);
     git(['add','-A'],f.repo);git(['commit','-qm','candidate correction'],f.repo);
     return ()=>runGate(f.repo,f.base,f.baseDir,f.candidateDir);
@@ -199,6 +214,42 @@ try {
   expectFailure(()=>runGate(good.repo,good.base,good.baseDir,good.candidateDir),/Before blob mismatch/);
   console.log('APPROVED EDIT NEGATIVE PASS: actual post-application base replay');
   
+
+  // v2 must allow only a single exact RU edit without weakening v1 checks.
+  const singleGood=correctionFixture({single:true});
+  const singleResult=commitCorrection(singleGood)();
+  assert.match(singleResult,/QA PASS baseline=5 candidate=5 new_pages=0 changed_outputs=1/);
+  assert.match(singleResult,/APPROVED PROTECTED EDIT OwnerGO_20261225_PR84/);
+  console.log('SINGLE EDIT POSITIVE PASS: exact trusted base, one M blob, one RU HTML output');
+  const singleFailure=(name,pattern,mutate,mutateApproval)=>correctionFailure('v2 '+name,pattern,mutate,{single:true, ...(mutateApproval?{mutateApproval}: {})});
+  singleFailure('wrong after',/After blob mismatch/,f=>write(join(f.repo,approvedPaths[0]),'wrong'));
+  singleFailure('wrong before',/Before blob mismatch/,()=>{},m=>m.approval.files[0].beforeBlob='c'.repeat(40));
+  singleFailure('additional EN edit',/Source diff must match approved M-only paths exactly/,f=>write(join(f.repo,approvedPaths[1]),after[1]));
+  singleFailure('additional output',/Output diff must match approved existing HTML paths exactly/,f=>write(join(f.candidateDir,'index.html'),'changed'));
+  singleFailure('missing output',/Output diff must match approved existing HTML paths exactly/,f=>write(join(f.candidateDir,approvedOutputs[0]),'<html>before 0</html>'));
+  singleFailure('deleted output',/Output diff must match approved existing HTML paths exactly/,f=>rmSync(join(f.candidateDir,approvedOutputs[0])));
+  singleFailure('deleted source',/Source diff must match approved M-only paths exactly/,f=>rmSync(join(f.repo,approvedPaths[0])));
+  singleFailure('symlink',/Source diff must match approved M-only paths exactly/,f=>{rmSync(join(f.repo,approvedPaths[0]));symlinkSync('unrelated.md',join(f.repo,approvedPaths[0]));});
+  singleFailure('executable mode',/Expected regular 100644 Git blob/,f=>chmodSync(join(f.repo,approvedPaths[0]),0o755));
+  singleFailure('mixed manifest',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,manifestPath),f.manifestText+'\n'));
+  singleFailure('mixed workflow',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,'.github/workflows/publish-quality-gate.yml'),'name: altered'));
+  singleFailure('wrong locale',/Approval must bind one exact RU Blog file/,()=>{},m=>m.approval.files[0].path=approvedPaths[1]);
+  singleFailure('unrelated output declaration',/Invalid approved output set/,()=>{},m=>m.approval.outputs[0]='index.html');
+  singleFailure('required asset wrong blob',/Required asset blob mismatch/,()=>{},m=>m.approval.requiredAssets[0].blob='c'.repeat(40));
+  singleFailure('required asset missing',/Expected regular 100644 Git blob/,()=>{},m=>m.approval.requiredAssets[0].path='public/missing.jpg');
+  singleFailure('asset edit mixed',/Source diff must match approved M-only paths exactly/,f=>write(join(f.repo,'public/hero.jpg'),'changed'));
+  singleFailure('SEO hero mismatch',/Visible image missing|OG image inconsistent|No visible article body|Approved hero must match/,f=>write(join(f.candidateDir,approvedOutputs[0]),'<html>invalid</html>'));
+  singleFailure('additional manifest key',/Invalid trusted base approval/,()=>{},m=>m.approval.unexpected=true);
+  singleFailure('version mismatch',/Invalid trusted base approval/,()=>{},m=>m.version=1);
+  singleFailure('unknown version',/Invalid trusted base manifest/,()=>{},m=>m.version=3);
+  singleFailure('two source declarations',/Invalid trusted base approval/,()=>{},m=>m.approval.files.push({...m.approval.files[0]}));
+  correctionFailure('v2 candidate-only manifest',/Governance and content changes must be separate PRs/,f=>write(join(f.repo,manifestPath),f.manifestText),{single:true,manifest:false});
+  singleGood.base=execFileSync('git',['rev-parse','HEAD'],{cwd:singleGood.repo,encoding:'utf8'}).trim();
+  write(join(singleGood.repo,approvedPaths[0]),before[0]);
+  git(['add','-A'],singleGood.repo);git(['commit','-qm','attempt to replay single approval'],singleGood.repo);
+  expectFailure(()=>runGate(singleGood.repo,singleGood.base,singleGood.baseDir,singleGood.candidateDir),/Before blob mismatch/);
+  console.log('SINGLE EDIT NEGATIVE PASS: actual post-application base replay');
+
   const parityDir=join(tmp,'parity');mkdirSync(join(parityDir,'dist'),{recursive:true});
   write(join(parityDir,'dist/index.html'),'production-ready');
   const preload=join(parityDir,'mock-vercel.mjs');
