@@ -1,6 +1,6 @@
 ---
 title: "Owning Property in Dubai: What to Check Before Leaving the UAE"
-excerpt: "Check and renew your UAE PASS digital signature before leaving the UAE to manage Dubai property, renew tenancy agreements and prepare remote transactions."
+excerpt: "Check your UAE PASS digital signature before leaving the UAE to manage Dubai property, renew tenancy agreements and prepare remote transactions."
 publishDate: '2026-12-28'
 tags:
   - "Dubai"
@@ -10,7 +10,7 @@ tags:
   - "property management"
 seo:
   title: "UAE PASS Digital Signature for Dubai Property Owners"
-  description: "Check and renew your UAE PASS digital signature before leaving the UAE to manage Dubai property, renew tenancy agreements and prepare remote transactions."
+  description: "Check your UAE PASS digital signature before leaving the UAE to manage Dubai property, renew tenancy agreements and prepare remote transactions."
   image:
     src: '/uae-pass-property-transactions-landscape.jpg'
     alt: "Black-and-white photograph of a laptop, smartphone, notebook, glasses and a cup on a table beside a window."
