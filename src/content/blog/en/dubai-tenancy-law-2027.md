@@ -31,7 +31,7 @@ On 25 December 2026, the Emirates News Agency (WAM) announced 2 new laws:
 
 Both changes are relevant to anyone who owns, rents or intends to buy property in Dubai.
 
-## From 12 months to 3
+## Eviction notices: how the 12-month and 3-month rules interact
 
 Under the previous version of Article 25 of Dubai's tenancy law, landlords had to give at least 12 months' notice when seeking eviction at the end of the tenancy on the following grounds:
 
@@ -40,7 +40,9 @@ Under the previous version of Article 25 of Dubai's tenancy law, landlords had t
 - Demolition and reconstruction.
 - Major renovation that cannot be carried out while the tenant occupies the property.
 
-According to the official announcement of Law No. 31, the notice period is at least 3 months unless the parties agree otherwise.
+**Update — 30 December 2026.** Law No. 31 entered into force upon publication in the Dubai Official Gazette. Article 2(a) requires landlords to notify tenants of the reasons for eviction at least 3 months before the specified eviction date, unless the parties agree otherwise.
+
+The law does not expressly amend or repeal Article 25(2), which provides for 12 months' notice in specified circumstances. How these provisions operate together remains subject to official clarification.
 
 This could give landlords greater flexibility when selling tenanted properties. The statutory grounds for eviction, the terms of the lease and the procedure for ending the tenancy still matter.
 
@@ -52,7 +54,7 @@ Consider 2 identical apartments in the same building. One is vacant; the other h
 
 For an end-user buyer, the date on which the second apartment becomes available can be a deciding factor. For an investor seeking rental income, the existing tenancy may be an advantage.
 
-A shorter notice period could broaden the pool of buyers for tenanted properties. Article 28 of the previous tenancy law protects the tenant's right to continue occupying the property following a change of ownership.
+The impact of the new rules on sales of tenanted properties will depend on how the legislation is applied and how vacant possession dates are determined. Article 28 of the previous tenancy law protects the tenant's right to continue occupying the property following a change of ownership.
 
 When buying a tenanted apartment, it is therefore important to establish the ownership transfer date separately from the expected date of vacant possession.
 
@@ -64,7 +66,7 @@ Landlords and tenants often sign addenda covering payment schedules, early termi
 
 Law No. 31 requires tenancy contracts, their annexes and amendments to be registered with the Dubai Land Department (DLD). Monetary and compensation claims under unregistered contracts are subject to restrictions.
 
-The law provides a 3-month period from its effective date to bring documents into compliance. The DLD Director General may extend this period by another 3 months.
+Article 5 provides a 3-month regularisation period starting on 30 December 2026, including registration of previously unregistered tenancy contracts. The DLD Director General may extend this period by a further 3 months.
 
 The standard DLD tenancy contract already provides for additional agreed terms. The practical registration process for addenda under the new rules still needs clarification.
 
@@ -75,7 +77,7 @@ The standard DLD tenancy contract already provides for additional agreed terms. 
 
 | Issue | Previous rules | New provisions |
 | --- | --- | --- |
-| Eviction notice | 12 months in cases covered by Article 25(2) | At least 3 months unless otherwise agreed |
+| Eviction | At least 12 months' notice of the reasons in specified circumstances | At least 3 months' notice of the reasons, unless otherwise agreed. The interaction between the provisions requires clarification. |
 | Tenancy registration | Contract and amendments | Contract, annexes and amendments |
 | Monetary claims | Previous recovery procedures | Restrictions on claims under unregistered contracts |
 | Threat to life or property | Statutory procedures | Urgent eviction by court order without prior notice |
@@ -134,7 +136,7 @@ It has not been officially confirmed that an existing notice period can be short
 
 Under the previous Article 25, the tenant generally had 30 days to settle outstanding rent after being served with the relevant demand, unless otherwise agreed.
 
-How that provision interacts with the new 3-month eviction notice requirement needs clarification. Registration, payment records and compliance with notice procedures are particularly important.
+How that provision interacts with the new 3-month requirement to notify tenants of the reasons for eviction needs clarification. Registration, payment records and compliance with notice procedures are particularly important.
 
 ## What to check before renewing a lease or selling a property
 
@@ -156,7 +158,7 @@ How that provision interacts with the new 3-month eviction notice requirement ne
 
 **When do the new laws take effect?**
 
-Law No. 25 takes effect on 1 January 2027. Law No. 31 takes effect upon publication in the Official Gazette. As of 25 December 2026, the exact publication date had not been confirmed in the accessible official sources.
+Law No. 25 takes effect on 1 January 2027. Law No. 31 entered into force on 30 December 2026, upon publication in Official Gazette No. 808.
 
 **Can a tenant be evicted without notice?**
 
@@ -164,11 +166,11 @@ The new law allows eviction by court order where there is an immediate threat to
 
 **How do the different notice periods work?**
 
-3 months is the new eviction notice requirement. 90 days is the notice period under the previous Article 14 for changes to tenancy terms, unless otherwise agreed. 30 days is the period under the previous Article 25 to remedy certain breaches. Each period serves a different purpose.
+Article 25(2) provides for 12 months' notice on specified eviction grounds. Article 2(a) of Law No. 31 requires notice of the reasons for eviction at least 3 months in advance, unless otherwise agreed. The 90-day period under Article 14 concerns changes to tenancy terms, while the 30-day period under Article 25(1) applies to certain breaches. The interaction between the eviction provisions requires further clarification.
 
 ## What this means for Dubai's property market
 
-A shorter eviction notice period could make Dubai's resale market more flexible by widening the options available to owners selling tenanted properties. At the same time, the agreed tenancy terms and complete registration of the documents become increasingly important.
+The practical impact of the reform on Dubai's resale market will depend on how the new provisions are applied. Landlords, tenants and buyers should pay particular attention to eviction grounds, existing notices, contractual terms and the registration of tenancy documents.
 
 If you intend to sell an apartment, buy a home for your own use or renew an existing tenancy, reviewing the rental documents in advance can help establish realistic timelines and conditions for your next steps.
 
@@ -182,10 +184,12 @@ If you intend to sell an apartment, buy a home for your own use or renew an exis
 <li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dlp.dubai.gov.ae/">Dubai Legislation Portal</a></strong>.</li>
 <li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dubailand.gov.ae/">Dubai Land Department</a></strong>.</li>
 <li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://rdc.gov.ae/">Rental Disputes Center</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dlp.dubai.gov.ae/Official%20Gazette/OG%20808.pdf#page=21">Dubai Official Gazette No. 808, 30 December 2026 — Law No. 31, printed pages 20–22 (PDF pages 21–23)</a></strong>.</li>
+<li style="margin:0 0 .55rem;padding:0;"><strong><a href="https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.pdf#page=5">Law No. 33 of 2008 — Article 25</a></strong>.</li>
 </ol>
 </section>
 
-Legislation and official sources last checked: 25 December 2026.
+Legislation and official sources last checked: 30 December 2026.
 
 *This article is for informational and analytical purposes and does not constitute individual legal or financial advice.*
 
