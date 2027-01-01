@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
     analyticsCookieNames,
+    brochureCampaign,
+    brochureDownload,
     consentExpiry,
     emitMetricoolPageView,
     sanitizePageUrl,
@@ -99,4 +101,31 @@ test('Metricool receives approved external referrer origin and skips an unsafe p
     assert.equal(emitMetricoolPageView(windowRef, documentRef, () => captured.push({ referrer: documentRef.referrer }), 'hash'), true);
     assert.deepEqual(captured, [{ referrer: 'https://claude.ai/' }]);
     assert.equal(emitMetricoolPageView(windowRef, documentRef, () => assert.fail('unsafe page must not be sent'), 'hash', 'https://www.ivandubai.xyz/person%40example.com'), false);
+});
+
+test('retains only exact campaign channel pairs and brochure/language labels', () => {
+    for (const [source, medium] of [['whatsapp', 'messaging'], ['email', 'email']]) {
+        const q = new URLSearchParams(`utm_source=${source}&utm_medium=${medium}&utm_campaign=dubai-2027&utm_content=renting-ru&email=private%40example.com`);
+        assert.equal(sanitizeUtm(q).toString(), `utm_source=${source}&utm_medium=${medium}&utm_campaign=dubai-2027&utm_content=renting-ru`);
+        q.append('utm_source', 'other');
+        assert.equal(brochureCampaign(q), null);
+    }
+    assert.equal(brochureCampaign(new URLSearchParams('utm_source=email&utm_medium=email&utm_campaign=dubai-2027&utm_content=private%40example.com')), null);
+    assert.equal(sanitizeUtm(new URLSearchParams('utm_source=email&utm_medium=email&utm_campaign=other')).has('utm_source'), false);
+});
+
+test('recognizes only the six same-origin locale-matched PDF links on FAQ', () => {
+    const origin = 'https://www.ivandubai.xyz';
+    for (const lang of ['ru', 'en']) {
+        const page = lang === 'ru' ? '/faq/' : '/en/faq/';
+        for (const brochure of ['renting', 'buying', 'owning']) {
+            const name = `${brochure}-${lang}.pdf`;
+            assert.deepEqual(brochureDownload(new URL(`/downloads/dubai-2027/${name}`, origin), origin, page), {
+                brochure, brochure_language: lang, file_name: name
+            });
+        }
+    }
+    assert.equal(brochureDownload(new URL('/downloads/dubai-2027/renting-en.pdf', origin), origin, '/faq/'), null);
+    assert.equal(brochureDownload(new URL('https://other.example/downloads/dubai-2027/renting-ru.pdf'), origin, '/faq/'), null);
+    assert.equal(brochureDownload(new URL('/downloads/dubai-2027/renting-ru.pdf', origin), origin, '/blog/'), null);
 });

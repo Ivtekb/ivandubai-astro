@@ -35,7 +35,35 @@ export function isSafeUtmValue(key, value) {
     return true;
 }
 
+
+// Exact non-personal campaign labels; never treat arbitrary email/WhatsApp strings as safe.
+const BROCHURE_TOPICS = new Set(['renting', 'buying', 'owning']);
+const BROCHURE_CONTENT = /^(renting|buying|owning)-(ru|en)$/;
+
+export function brochureCampaign(searchParams) {
+    const unique = (key) => {
+        const values = searchParams.getAll(key);
+        return values.length === 1 ? values[0].toLowerCase() : '';
+    };
+    const source = unique('utm_source');
+    const medium = unique('utm_medium');
+    const campaign = unique('utm_campaign');
+    const content = unique('utm_content');
+    if (campaign !== 'dubai-2027' || !BROCHURE_CONTENT.test(content)) return null;
+    if (!((source === 'whatsapp' && medium === 'messaging') || (source === 'email' && medium === 'email'))) return null;
+    return { utm_source: source, utm_medium: medium, utm_campaign: campaign, utm_content: content };
+}
+
+export function brochureDownload(url, siteOrigin, pagePath) {
+    if (url.origin !== siteOrigin || !['/faq/', '/en/faq/'].includes(pagePath)) return null;
+    const match = /^\/downloads\/dubai-2027\/(renting|buying|owning)-(ru|en)\.pdf$/.exec(url.pathname);
+    if (!match || !BROCHURE_TOPICS.has(match[1]) || match[2] !== (pagePath.startsWith('/en/') ? 'en' : 'ru')) return null;
+    return { brochure: match[1], brochure_language: match[2], file_name: `${match[1]}-${match[2]}.pdf` };
+}
+
 export function sanitizeUtm(searchParams) {
+    const campaign = brochureCampaign(searchParams);
+    if (campaign) return new URLSearchParams(campaign);
     const result = new URLSearchParams();
     for (const key of TRACKED_UTM_KEYS) {
         const values = searchParams.getAll(key);

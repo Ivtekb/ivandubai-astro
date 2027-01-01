@@ -137,6 +137,8 @@ const navLinks = (siteConfig.headerNavLinks || [])
 </style>
 
 <script>
+    import { brochureCampaign } from '../scripts/analytics-privacy.js';
+
     function menuToggle() {
         const menu = document.querySelector('.menu');
         const menuToggleBtn = document.querySelector('.menu-toggle');
@@ -165,11 +167,24 @@ const navLinks = (siteConfig.headerNavLinks || [])
         const anchors = new Set(serviceAnchorIds);
         const isServicesPath = window.location.pathname === '/services/' || window.location.pathname === '/en/services/';
         const fragment = window.location.hash.replace(/^#/, '');
+        const isFaqPath = ['/faq/', '/en/faq/'].includes(window.location.pathname);
+        const faqAnchors = new Set(['renting-2027', 'buying-2027', 'owning-2027']);
+        const campaign = isFaqPath ? brochureCampaign(new URLSearchParams(window.location.search)) : null;
 
         document.querySelectorAll<HTMLAnchorElement>('[data-language-switch-target]').forEach((link) => {
             const baseHref = link.dataset.baseHref;
             if (!baseHref) return;
-            link.href = isServicesPath && anchors.has(fragment) ? `${baseHref}#${fragment}` : baseHref;
+            if (isFaqPath) {
+                const target = new URL(baseHref, window.location.origin);
+                if (campaign) {
+                    const nextLang = target.pathname.startsWith('/en/') ? 'en' : 'ru';
+                    target.search = new URLSearchParams({ ...campaign, utm_content: campaign.utm_content.replace(/-(ru|en)$/, `-${nextLang}`) }).toString();
+                }
+                if (faqAnchors.has(fragment)) target.hash = fragment;
+                link.href = target.pathname + target.search + target.hash;
+            } else {
+                link.href = isServicesPath && anchors.has(fragment) ? `${baseHref}#${fragment}` : baseHref;
+            }
         });
     }
 
