@@ -1,5 +1,6 @@
 import {
     analyticsCookieNames,
+    brochureDownload,
     consentExpiry,
     emitMetricoolPageView,
     sanitizePageUrl,
@@ -317,6 +318,11 @@ function init() {
         const href = anchor.getAttribute('href') || '';
         const url = (() => { try { return new URL(href, window.location.origin); } catch { return null; } })();
         if (!url) return;
+        const brochure = brochureDownload(url, window.location.origin, window.location.pathname);
+        if (brochure && anchor.hasAttribute('download')) {
+            if (IS_PUBLIC_HOST) sendSafeEvent('brochure_download_click', brochure);
+            return;
+        }
         const channel = url.protocol === 'mailto:' ? 'email'
             : url.protocol === 'tel:' ? 'phone'
             : url.hostname === 'wa.me' || url.hostname.endsWith('whatsapp.com') ? 'whatsapp'
