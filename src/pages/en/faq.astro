@@ -23,21 +23,50 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <!-- QUESTIONS BLOCK -->
     <div class="space-y-8 sm:space-y-10">
 
+      <style is:inline>
+        details.faq-disclosure:not([open]) .faq-close-label,
+        details.faq-disclosure[open] .faq-open-label { display: none; }
+      </style>
+
+      <div id="online-property-poa" style="scroll-margin-top: 1rem;">
+        <h3 style="font-size: 1.125rem; font-family: ui-serif, Georgia, Cambria, serif; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2;" class="sm:text-xl">
+          How can I arrange a power of attorney for Dubai property online while abroad?
+        </h3>
+        <p class="text-base mb-4 leading-relaxed">If you plan to buy, sell or manage Dubai property through a representative, you may be able to arrange a power of attorney (POA) remotely. There are two routes.</p>
+        <details class="faq-disclosure">
+          <summary class="text-base mb-4 leading-relaxed underline hover:no-underline font-semibold" style="cursor: pointer;"><span class="faq-open-label">Read more</span><span class="faq-close-label">Show less</span></summary>
+          <ol class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
+            <li><strong>Apply yourself.</strong> Sign in to the <a href="https://unifiedgate.moj.gov.ae/UnifiedGate/Login.aspx" class="underline hover:no-underline">UAE Ministry of Justice portal</a> with UAE PASS. Select Notary Public and Attestation Services → Writing and authentication of contracts and deeds → Power of Attorney → Private agency – real estate. Enter the parties’ details, specify the powers and duration, and submit the application. Following review and a video appointment with the notary when invited, pay the fees, sign electronically and download the document. Smart POA (Estate Sale) is an automated option for eligible applicants.</li>
+            <li><strong>Use a typing centre that works with a licensed notary.</strong> It can help prepare the draft, coordinate the application and arrange a video appointment if remote notarisation is available for your case. Ask for a full quote covering preparation, notarisation and additional services in advance.</li>
+          </ol>
+          <p class="text-base mb-4 leading-relaxed">Prepare both parties’ identity documents and contact details, the title deed or property details, and the powers to be granted. If you do not hold a valid Emirates ID, check your options with the notary before paying.</p>
+          <p class="text-base mb-4 leading-relaxed">My practical tip: confirm the wording and acceptance of your POA with a DLD Registration Trustee before the transaction. Pay particular attention to the authority to sign documents and handle funds if required for the transaction.</p>
+          <p class="text-base mb-4 leading-relaxed">If remote issuance is unavailable, you can have a POA notarised abroad and legalised by the issuing country’s foreign affairs ministry, the UAE mission and the UAE Ministry of Foreign Affairs. Confirm the document and translation requirements for your country and transaction.</p>
+          <p class="text-base mb-4 leading-relaxed">Official sources: <a href="https://www.moj.gov.ae/assets/download/4bc00b56/writing-and-authentication-of-contracts-and-deeds-638826390957160521.aspx" class="underline hover:no-underline">Ministry of Justice — guide</a> · <a href="https://dubailand.gov.ae/en/frequently-asked-questions" class="underline hover:no-underline">DLD — POA requirements</a> · <a href="https://www.mofa.gov.ae/en/services/attestation" class="underline hover:no-underline">UAE MoFA — document attestation</a>.</p>
+          <p class="text-base mb-4 leading-relaxed">General information; confirm individual requirements with the notary and DLD.</p>
+        </details>
+      </div>
+
       <div id="dewa-move-in" style="scroll-margin-top: 1rem;">
         <h3 style="font-size: 1.125rem; font-family: ui-serif, Georgia, Cambria, serif; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2;" class="sm:text-xl">
           How to activate DEWA when renting in Dubai?
         </h3>
         <ol class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
           <li>Register your tenancy contract with Ejari. DEWA will automatically receive your details and send you a welcome email with your Contract Account Number.</li>
-          <li>Open the DEWA app, select EasyPay and use the account number from your email.</li>
-          <li>Pay the refundable security deposit: AED 2,000 for an apartment or AED 4,000 for a villa. Standard activation fees are AED 155, or AED 330 for larger meters.</li>
-          <li>DEWA's official activation timeframe is within 15 working hours after the security deposit is paid.</li>
         </ol>
-        <p class="text-base mb-4 leading-relaxed">My practical tip: after making the payment, call DEWA on <strong>04 601 9999</strong> to check your activation status.</p>
-        <p class="text-base mb-4 leading-relaxed">Your monthly bill includes electricity and water consumption, fuel surcharges, meter charges, applicable municipal fees and VAT.</p>
-        <p class="text-base mb-4 leading-relaxed">Expatriate tenants should also budget for the Dubai Municipality Housing Fee: 5% of annual rent, divided into 12 monthly payments.</p>
-        <p class="text-base mb-4 leading-relaxed">For a property rented at AED 75,000 per year, this amounts to <strong>AED 312.50 per month</strong>.</p>
-        <p class="text-base mb-4 leading-relaxed"><strong>Official sources:</strong> <a href="https://dewa.gov.ae/en/consumer/supply-management/activation-of-electricity-water-move-in" class="underline hover:no-underline">DEWA — Move-in</a> · <a href="https://www.dewa.gov.ae/easypay" class="underline hover:no-underline">DEWA — EasyPay</a> · <a href="https://backoffice.dubailand.gov.ae/en/eservices/register-renew-tenancy-contract" class="underline hover:no-underline">DLD — Ejari</a> · <a href="https://dewa.gov.ae/en/consumer/billing/slab-tariff" class="underline hover:no-underline">DEWA — Slab Tariff</a> · <a href="https://www.investindubai.gov.ae/en/live-and-work/dubai-real-estate-guide" class="underline hover:no-underline">Invest in Dubai — Housing Fee</a> · <a href="https://www.dm.gov.ae/dubai-municipality-services/" class="underline hover:no-underline">Dubai Municipality — Adjust Housing Fees</a>.</p>
+        <details class="faq-disclosure">
+          <summary class="text-base mb-4 leading-relaxed underline hover:no-underline font-semibold" style="cursor: pointer;"><span class="faq-open-label">Read more</span><span class="faq-close-label">Show less</span></summary>
+          <ol start="2" class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
+            <li>Open the DEWA app, select EasyPay and use the account number from your email.</li>
+            <li>Pay the refundable security deposit: AED 2,000 for an apartment or AED 4,000 for a villa. Standard activation fees are AED 155, or AED 330 for larger meters.</li>
+            <li>DEWA's official activation timeframe is within 15 working hours after the security deposit is paid.</li>
+          </ol>
+          <p class="text-base mb-4 leading-relaxed">My practical tip: after making the payment, call DEWA on <strong>04 601 9999</strong> to check your activation status.</p>
+          <p class="text-base mb-4 leading-relaxed">Your monthly bill includes electricity and water consumption, fuel surcharges, meter charges, applicable municipal fees and VAT.</p>
+          <p class="text-base mb-4 leading-relaxed">Expatriate tenants should also budget for the Dubai Municipality Housing Fee: 5% of annual rent, divided into 12 monthly payments.</p>
+          <p class="text-base mb-4 leading-relaxed">For a property rented at AED 75,000 per year, this amounts to <strong>AED 312.50 per month</strong>.</p>
+          <p class="text-base mb-4 leading-relaxed"><strong>Official sources:</strong> <a href="https://dewa.gov.ae/en/consumer/supply-management/activation-of-electricity-water-move-in" class="underline hover:no-underline">DEWA — Move-in</a> · <a href="https://www.dewa.gov.ae/easypay" class="underline hover:no-underline">DEWA — EasyPay</a> · <a href="https://backoffice.dubailand.gov.ae/en/eservices/register-renew-tenancy-contract" class="underline hover:no-underline">DLD — Ejari</a> · <a href="https://dewa.gov.ae/en/consumer/billing/slab-tariff" class="underline hover:no-underline">DEWA — Slab Tariff</a> · <a href="https://www.investindubai.gov.ae/en/live-and-work/dubai-real-estate-guide" class="underline hover:no-underline">Invest in Dubai — Housing Fee</a> · <a href="https://www.dm.gov.ae/dubai-municipality-services/" class="underline hover:no-underline">Dubai Municipality — Adjust Housing Fees</a>.</p>
+        </details>
       </div>
 
       <div id="renting-2027" style="scroll-margin-top: 1rem;">
