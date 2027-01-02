@@ -23,21 +23,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <!-- БЛОК ВОПРОСОВ -->
     <div class="space-y-8 sm:space-y-10">
 
+      <style is:inline>
+        details.faq-disclosure:not([open]) .faq-close-label,
+        details.faq-disclosure[open] .faq-open-label { display: none; }
+      </style>
+
+      <div id="online-property-poa" style="scroll-margin-top: 1rem;">
+        <h3 style="font-size: 1.125rem; font-family: ui-serif, Georgia, Cambria, serif; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2;" class="sm:text-xl">
+          Как оформить доверенность на недвижимость в Дубае онлайн, находясь за границей?
+        </h3>
+        <p class="text-base mb-4 leading-relaxed">Если вы планируете купить, продать или управлять недвижимостью в Дубае через представителя, в подходящих случаях доверенность (POA) можно оформить дистанционно. Есть два способа.</p>
+        <details class="faq-disclosure">
+          <summary class="text-base mb-4 leading-relaxed underline hover:no-underline font-semibold" style="cursor: pointer;"><span class="faq-open-label">Читать далее</span><span class="faq-close-label">Свернуть</span></summary>
+          <ol class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
+            <li><strong>Самостоятельно.</strong> Войдите на <a href="https://unifiedgate.moj.gov.ae/UnifiedGate/Login.aspx" class="underline hover:no-underline">портал Министерства юстиции ОАЭ</a> через UAE PASS. Выберите Notary Public and Attestation Services → Writing and authentication of contracts and deeds → Power of Attorney → Private agency – real estate. Заполните данные сторон, укажите полномочия и срок действия, отправьте заявление. После проверки и видеовстречи с нотариусом по приглашению оплатите сборы, подпишите документ электронно и скачайте его. Для подходящих заявителей предусмотрен автоматизированный вариант Smart POA (Estate Sale).</li>
+            <li><strong>Через сервисный центр (typing centre), работающий с лицензированным нотариусом.</strong> Центр поможет подготовить текст доверенности, согласовать подачу и видеовстречу, если дистанционная процедура доступна в вашем случае. Заранее уточните общую стоимость подготовки, нотариального заверения и дополнительных услуг.</li>
+          </ol>
+          <p class="text-base mb-4 leading-relaxed">Подготовьте документы, удостоверяющие личности обеих сторон, контактные данные, свидетельство о праве собственности (Title Deed) или сведения об объекте и перечень необходимых полномочий. Если у вас нет действующего Emirates ID, уточните доступный способ оформления у нотариуса до оплаты.</p>
+          <p class="text-base mb-4 leading-relaxed">Мой практический совет: до сделки согласуйте формулировки доверенности и её приемлемость с регистрационным центром DLD (Registration Trustee). Особенно важно определить право подписывать документы и распоряжаться денежными средствами, если это необходимо для сделки.</p>
+          <p class="text-base mb-4 leading-relaxed">Если дистанционное оформление недоступно, доверенность можно оформить у нотариуса за рубежом и легализовать через МИД страны выдачи, представительство ОАЭ и МИД ОАЭ. Уточните требования к документам и переводу для вашей страны и сделки.</p>
+          <p class="text-base mb-4 leading-relaxed">Официальные источники: <a href="https://www.moj.gov.ae/assets/download/4bc00b56/writing-and-authentication-of-contracts-and-deeds-638826390957160521.aspx" class="underline hover:no-underline">Министерство юстиции — инструкция</a> · <a href="https://dubailand.gov.ae/en/frequently-asked-questions" class="underline hover:no-underline">DLD — требования к доверенности</a> · <a href="https://www.mofa.gov.ae/en/services/attestation" class="underline hover:no-underline">МИД ОАЭ — заверение документов</a>.</p>
+          <p class="text-base mb-4 leading-relaxed">Информация справочная; индивидуальные требования уточняйте у нотариуса и DLD.</p>
+        </details>
+      </div>
+
       <div id="dewa-move-in" style="scroll-margin-top: 1rem;">
         <h3 style="font-size: 1.125rem; font-family: ui-serif, Georgia, Cambria, serif; font-weight: 600; margin-bottom: 0.75rem; line-height: 1.2;" class="sm:text-xl">
           Как подключить DEWA при аренде недвижимости в Дубае?
         </h3>
         <ol class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
           <li>Зарегистрируйте договор аренды в Ejari. DEWA автоматически получит данные и отправит вам письмо с номером лицевого счёта (Contract Account Number).</li>
-          <li>Откройте приложение DEWA, выберите EasyPay и используйте номер из письма для оплаты.</li>
-          <li>Оплатите возвратный депозит: 2 000 AED за квартиру или 4 000 AED за виллу. Стандартный сбор за подключение — 155 AED. Для крупных счётчиков предусмотрен повышенный тариф — 330 AED.</li>
-          <li>Официальный срок подключения электричества и воды — до 15 рабочих часов после оплаты депозита.</li>
         </ol>
-        <p class="text-base mb-4 leading-relaxed">Мой практический совет: после оплаты позвоните в DEWA по номеру <strong>04 601 9999</strong>, чтобы уточнить статус подключения.</p>
-        <p class="text-base mb-4 leading-relaxed">Ежемесячный счёт включает потребление электричества и воды, топливную надбавку, обслуживание счётчиков, применимые муниципальные сборы и НДС.</p>
-        <p class="text-base mb-4 leading-relaxed">Отдельная статья расходов для иностранных арендаторов — муниципальный жилищный сбор (Housing Fee): 5% годовой арендной платы, распределённые на 12 месяцев.</p>
-        <p class="text-base mb-4 leading-relaxed">Например, при аренде за 75 000 AED в год жилищный сбор составит <strong>312,50 AED в месяц</strong>.</p>
-        <p class="text-base mb-4 leading-relaxed"><strong>Официальные источники:</strong> <a href="https://dewa.gov.ae/en/consumer/supply-management/activation-of-electricity-water-move-in" class="underline hover:no-underline">DEWA — подключение</a> · <a href="https://www.dewa.gov.ae/easypay" class="underline hover:no-underline">DEWA — EasyPay</a> · <a href="https://backoffice.dubailand.gov.ae/en/eservices/register-renew-tenancy-contract" class="underline hover:no-underline">DLD — Ejari</a> · <a href="https://dewa.gov.ae/en/consumer/billing/slab-tariff" class="underline hover:no-underline">DEWA — тарифы</a> · <a href="https://www.investindubai.gov.ae/en/live-and-work/dubai-real-estate-guide" class="underline hover:no-underline">Invest in Dubai — жилищный сбор</a> · <a href="https://www.dm.gov.ae/dubai-municipality-services/" class="underline hover:no-underline">Dubai Municipality — корректировка жилищного сбора</a>.</p>
+        <details class="faq-disclosure">
+          <summary class="text-base mb-4 leading-relaxed underline hover:no-underline font-semibold" style="cursor: pointer;"><span class="faq-open-label">Читать далее</span><span class="faq-close-label">Свернуть</span></summary>
+          <ol start="2" class="text-base mb-4 leading-relaxed space-y-2" style="list-style-type: decimal; padding-left: 1.25rem;">
+            <li>Откройте приложение DEWA, выберите EasyPay и используйте номер из письма для оплаты.</li>
+            <li>Оплатите возвратный депозит: 2 000 AED за квартиру или 4 000 AED за виллу. Стандартный сбор за подключение — 155 AED. Для крупных счётчиков предусмотрен повышенный тариф — 330 AED.</li>
+            <li>Официальный срок подключения электричества и воды — до 15 рабочих часов после оплаты депозита.</li>
+          </ol>
+          <p class="text-base mb-4 leading-relaxed">Мой практический совет: после оплаты позвоните в DEWA по номеру <strong>04 601 9999</strong>, чтобы уточнить статус подключения.</p>
+          <p class="text-base mb-4 leading-relaxed">Ежемесячный счёт включает потребление электричества и воды, топливную надбавку, обслуживание счётчиков, применимые муниципальные сборы и НДС.</p>
+          <p class="text-base mb-4 leading-relaxed">Отдельная статья расходов для иностранных арендаторов — муниципальный жилищный сбор (Housing Fee): 5% годовой арендной платы, распределённые на 12 месяцев.</p>
+          <p class="text-base mb-4 leading-relaxed">Например, при аренде за 75 000 AED в год жилищный сбор составит <strong>312,50 AED в месяц</strong>.</p>
+          <p class="text-base mb-4 leading-relaxed"><strong>Официальные источники:</strong> <a href="https://dewa.gov.ae/en/consumer/supply-management/activation-of-electricity-water-move-in" class="underline hover:no-underline">DEWA — подключение</a> · <a href="https://www.dewa.gov.ae/easypay" class="underline hover:no-underline">DEWA — EasyPay</a> · <a href="https://backoffice.dubailand.gov.ae/en/eservices/register-renew-tenancy-contract" class="underline hover:no-underline">DLD — Ejari</a> · <a href="https://dewa.gov.ae/en/consumer/billing/slab-tariff" class="underline hover:no-underline">DEWA — тарифы</a> · <a href="https://www.investindubai.gov.ae/en/live-and-work/dubai-real-estate-guide" class="underline hover:no-underline">Invest in Dubai — жилищный сбор</a> · <a href="https://www.dm.gov.ae/dubai-municipality-services/" class="underline hover:no-underline">Dubai Municipality — корректировка жилищного сбора</a>.</p>
+        </details>
       </div>
 
       <div id="renting-2027" style="scroll-margin-top: 1rem;">
